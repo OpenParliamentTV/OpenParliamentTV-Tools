@@ -142,6 +142,7 @@ An opt-in QC toolset cross-checks output without touching pipeline data. It has 
 | [`IT`](optv/parliaments/IT/) | Camera dei deputati | national | [Data-IT](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-IT) | in development |
 | [`NL`](optv/parliaments/NL/) | Tweede Kamer | national | [Data-NL](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-NL) | in development |
 | [`NO`](optv/parliaments/NO/) | Stortinget | national | [Data-NO](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-NO) | in development |
+| [`PL`](optv/parliaments/PL/) | Sejm RP | national | [Data-PL](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-PL) | in development |
 | [`PT`](optv/parliaments/PT/) | Assembleia da República | national | [Data-PT](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-PT) | in development |
 | [`SE`](optv/parliaments/SE/) | Sveriges Riksdag | national | [Data-SE](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-SE) | in development |
 | [`TW`](optv/parliaments/TW/) | Legislative Yuan (立法院) | national | [Data-TW](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-TW) | in development |

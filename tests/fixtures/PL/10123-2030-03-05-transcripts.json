@@ -1,0 +1,93 @@
+{
+  "session": "10123",
+  "date": "2030-03-05",
+  "list": {
+    "proceedingNum": 123,
+    "date": "2030-03-05",
+    "statements": [
+      {
+        "num": 0,
+        "function": "",
+        "name": "Marszałek",
+        "memberID": 0,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-05T10:00:00",
+        "endDateTime": "2030-03-05T11:06:00"
+      },
+      {
+        "num": 1,
+        "function": "Poseł",
+        "name": "Anna Nowak",
+        "memberID": 11,
+        "rapporteur": true,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-05T10:03:00",
+        "endDateTime": "2030-03-05T10:04:00"
+      },
+      {
+        "num": 2,
+        "function": "Poseł",
+        "name": "Jan Kowalski",
+        "memberID": 12,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-05T10:04:05",
+        "endDateTime": "2030-03-05T10:05:30"
+      },
+      {
+        "num": 3,
+        "function": "Minister Przykładów",
+        "name": "Ewa Wiśniewska",
+        "memberID": 0,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-05T10:06:30",
+        "endDateTime": "2030-03-05T10:07:30"
+      },
+      {
+        "num": 4,
+        "function": "Poseł",
+        "name": "Piotr Zieliński",
+        "memberID": 13,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-05T10:13:30",
+        "endDateTime": "2030-03-05T10:14:30"
+      },
+      {
+        "num": 5,
+        "function": "Poseł",
+        "name": "Jan Kowalski",
+        "memberID": 12,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-05T11:00:30",
+        "endDateTime": "2030-03-05T08:00:00"
+      },
+      {
+        "num": 6,
+        "function": "Poseł",
+        "name": "Maria Lewandowska",
+        "memberID": 14,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": true
+      }
+    ]
+  },
+  "statements": {
+    "0": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 1. dzień - Marszałek\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 1. dzień (05-03-2030)\r\n</h1>\r\n<p class=\"punkt-tytul\">\r\n\r\n</p>\r\n<p>    (Początek posiedzenia o godz. 10 min 00)</p>\r\n<p>    (Na posiedzeniu przewodniczą marszałek Sejmu Barbara Wójcik oraz wicemarszałek Tomasz Malinowski)</p>\r\n<p class=\"marsz\">Marszałek:</p>\r\n<p>    Otwieram posiedzenie.</p>\r\n<p>    (Marszałek trzykrotnie uderza laską marszałkowską)</p>\r\n<p>    Na sekretarzy dzisiejszych obrad powołuję posłów Annę Nowak oraz Jana Kowalskiego. Protokół i listę mówców prowadzić będzie poseł Jan Kowalski. Protokół poprzedniego posiedzenia uważam za przyjęty. Porządek dzienny został paniom i panom posłom doręczony.</p>\r\n<p>    Przystępujemy do rozpatrzenia punktu 1. porządku dziennego: Sprawozdanie Komisji Przykładowej o rządowym projekcie ustawy o przykładach (druki nr 1 i 2).</p>\r\n<p>    Proszę panią poseł Annę Nowak o przedstawienie sprawozdania komisji.</p>\r\n<p class=\"mowca-link\"><a name=\"001\" href=\"001\">Poseł Sprawozdawca Anna Nowak</a></p>\r\n\r\n<p class=\"marsz\">Marszałek:</p>\r\n<p>    Dziękuję.</p>\r\n<p>    Głos ma poseł Jan Kowalski.</p>\r\n<p class=\"mowca-link\"><a name=\"002\" href=\"002\">Poseł Jan Kowalski</a></p>\r\n\r\n<p class=\"marsz\">Marszałek:</p>\r\n<p>    Dziękuję bardzo, panie pośle. (Oklaski)</p>\r\n<p>    Wysoka Izbo! Na galerii zasiadają uczniowie szkoły podstawowej z miejscowości Przykładowo, którzy przyjechali do nas razem ze swoimi nauczycielami. Witamy serdecznie wszystkich naszych gości i życzymy udanego pobytu w gmachu Sejmu.</p>\r\n<p>    (Głos z sali: Brawo!)</p>\r\n<p>    Głos ma minister przykładów pani Ewa Wiśniewska.</p>\r\n<p class=\"mowca-link\"><a name=\"003\" href=\"003\">Minister Przykładów Ewa Wiśniewska</a></p>\r\n\r\n<p class=\"marsz\">Marszałek:</p>\r\n<p>    Dziękuję, pani minister.</p>\r\n<p>    Zamykam dyskusję.</p>\r\n<p>    Przechodzimy do głosowania.</p>\r\n<p>    Kto z pań i panów posłów jest za przyjęciem 1. poprawki, zechce podnieść rękę i nacisnąć przycisk.</p>\r\n<p>    Kto jest przeciw?</p>\r\n<p>    Kto się wstrzymał?</p>\r\n<p>    Głosowało 400 posłów. Za - 250, przeciw - 150, nikt się nie wstrzymał.</p>\r\n<p class=\"wyniki_glosowan\"><a class=\"vote\" href=\"https://api.example.org/sejm/term10/votings/123/1\" target=\"_BLANK\">Wyniki głosowania</a></p>\r\n<p>    Sejm poprawkę przyjął.</p>\r\n<p>    Przystępujemy do głosowania nad całością projektu ustawy.</p>\r\n<p>    Kto jest za?</p>\r\n<p>    Kto jest przeciw?</p>\r\n<p>    Kto się wstrzymał?</p>\r\n<p>    Głosowało 401 posłów. Za - 260, przeciw - 140, wstrzymał się 1.</p>\r\n<p class=\"wyniki_glosowan\"><a class=\"vote\" href=\"https://api.example.org/sejm/term10/votings/123/2\" target=\"_BLANK\">Wyniki głosowania</a></p>\r\n<p>    Sejm ustawę uchwalił. (Oklaski)</p>\r\n<p>    Przystępujemy do rozpatrzenia punktu 2. porządku dziennego: Wybór członka Komisji Przykładowej (druk nr 3).</p>\r\n<p>    Kto z pań i panów posłów jest za przyjęciem wniosku?</p>\r\n<p>    Kto jest przeciw?</p>\r\n<p>    Kto się wstrzymał?</p>\r\n<p>    Głosowało 399 posłów. Za - 399, nikt nie był przeciw, nikt się nie wstrzymał.</p>\r\n<p class=\"wyniki_glosowan\"><a class=\"vote\" href=\"https://api.example.org/sejm/term10/votings/123/3\" target=\"_BLANK\">Wyniki głosowania</a></p>\r\n<p>    Sejm wniosek przyjął.</p>\r\n<p>    Przystępujemy do rozpatrzenia punktu 3. porządku dziennego: Pytania w sprawach bieżących.</p>\r\n<p>    Przypominam, że postawienie pytania nie może trwać dłużej niż 2 minuty, zaś udzielenie odpowiedzi nie może trwać dłużej niż 6 minut. Pierwsze pytanie zada poseł Piotr Zieliński, a odpowiedzi udzieli minister przykładów.</p>\r\n<p class=\"mowca-link\"><a name=\"004\" href=\"004\">Poseł Piotr Zieliński</a></p>\r\n\r\n<p>    (Przewodnictwo w obradach obejmuje wicemarszałek Sejmu Tomasz Malinowski)</p>\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Dziękuję.</p>\r\n<p>    Ogłaszam przerwę do godz. 11.</p>\r\n<p>    (Przerwa w posiedzeniu od godz. 10 min 30 do godz. 11 min 00)</p>\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Wznawiam obrady.</p>\r\n<p>    Głos ma poseł Jan Kowalski.</p>\r\n<p class=\"mowca-link\"><a name=\"005\" href=\"005\">Poseł Jan Kowalski</a></p>\r\n\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Dziękuję.</p>\r\n<p>    Na tym zakończyliśmy rozpatrywanie tego punktu.</p>\r\n<p class=\"marsz\">Teksty wystąpień niewygłoszonych:</p>\r\n<p class=\"mowca-link\"><a name=\"006\" href=\"006\">Poseł Maria Lewandowska</a></p>\r\n\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Zarządzam przerwę w posiedzeniu do jutra do godz. 9.</p>\r\n<p>    (Przerwa w posiedzeniu o godz. 11 min 05)</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "1": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 1. dzień - Poseł Sprawozdawca Anna Nowak\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 1. dzień (05-03-2030)\r\n</h1>\r\n<h2 class=\"punkt\">1. punkt porządku dziennego:</h2>\r\n<p class=\"punkt-tytul\">\r\nSprawozdanie Komisji Przykładowej o rządowym projekcie ustawy o przykładach (druki nr 1 i 2).\r\n</p>\r\n\r\n<h2 class=\"mowca\">Poseł Sprawozdawca Anna Nowak:</h2>\r\n<p>    Panie Marszałku! Wysoka Izbo! Komisja rozpatrzyła projekt ustawy na dwóch posiedzeniach. Wnosimy o jego uchwalenie.</p>\r\n<p>    Dziękuję bardzo. (Oklaski)</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "2": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 1. dzień - Poseł Jan Kowalski\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 1. dzień (05-03-2030)\r\n</h1>\r\n<h2 class=\"punkt\">1. punkt porządku dziennego:</h2>\r\n<p class=\"punkt-tytul\">\r\nSprawozdanie Komisji Przykładowej o rządowym projekcie ustawy o przykładach (druki nr 1 i 2).\r\n</p>\r\n\r\n<h2 class=\"mowca\">Poseł Jan Kowalski:</h2>\r\n<p>    Panie Marszałku! Wysoka Izbo! Ten projekt to przykład (druk nr 1) dobrej roboty. (Dzwonek) Jeszcze jedno zdanie.</p>\r\n<p>    Marszałek:</p>\r\n<p>    Czas minął, panie pośle.</p>\r\n<p>    Poseł Jan Kowalski:</p>\r\n<p>    Już kończę. Dziękuję.</p>\r\n<p>    (Poseł Anna Nowak: Brawo!)</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "3": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 1. dzień - Minister Przykładów Ewa Wiśniewska\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 1. dzień (05-03-2030)\r\n</h1>\r\n<h2 class=\"punkt\">1. punkt porządku dziennego:</h2>\r\n<p class=\"punkt-tytul\">\r\nSprawozdanie Komisji Przykładowej o rządowym projekcie ustawy o przykładach (druki nr 1 i 2).\r\n</p>\r\n\r\n<h2 class=\"mowca\">Minister Przykładów Ewa Wiśniewska:</h2>\r\n<p>    Panie Marszałku! Wysoka Izbo! Rząd popiera projekt ustawy. Dziękuję za pracę komisji.</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "4": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 1. dzień - Poseł Piotr Zieliński\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 1. dzień (05-03-2030)\r\n</h1>\r\n<h2 class=\"punkt\">3. punkt porządku dziennego:</h2>\r\n<p class=\"punkt-tytul\">\r\nPytania w sprawach bieżących.\r\n</p>\r\n\r\n<h2 class=\"mowca\">Poseł Piotr Zieliński:</h2>\r\n<p>    Pani Marszałek! Pani Minister! Kiedy ustawa wejdzie w życie?</p>\r\n<p>    Poseł Anna Nowak:</p>\r\n<p>    Wkrótce.</p>\r\n<p>    Poseł Piotr Zieliński:</p>\r\n<p>    Dziękuję.</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "5": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 1. dzień - Poseł Jan Kowalski\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 1. dzień (05-03-2030)\r\n</h1>\r\n<h2 class=\"punkt\">3. punkt porządku dziennego:</h2>\r\n<p class=\"punkt-tytul\">\r\nPytania w sprawach bieżących.\r\n</p>\r\n\r\n<h2 class=\"mowca\">Poseł Jan Kowalski:</h2>\r\n<p>    Panie Marszałku! Mam pytanie uzupełniające. Ile to będzie kosztować?</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n"
+  }
+}

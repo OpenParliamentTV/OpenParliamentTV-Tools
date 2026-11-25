@@ -1,0 +1,71 @@
+{
+  "term": 10,
+  "members": [
+    {
+      "id": 11,
+      "firstName": "Anna",
+      "lastName": "Nowak",
+      "firstLastName": "Anna Nowak",
+      "lastFirstName": "Nowak Anna",
+      "club": "ABC",
+      "active": true
+    },
+    {
+      "id": 12,
+      "firstName": "Jan",
+      "lastName": "Kowalski",
+      "firstLastName": "Jan Kowalski",
+      "lastFirstName": "Kowalski Jan",
+      "club": "XYZ",
+      "active": true
+    },
+    {
+      "id": 13,
+      "firstName": "Piotr",
+      "lastName": "Zieliński",
+      "firstLastName": "Piotr Zieliński",
+      "lastFirstName": "Zieliński Piotr",
+      "club": "niez.",
+      "active": true
+    },
+    {
+      "id": 14,
+      "firstName": "Maria",
+      "lastName": "Lewandowska",
+      "firstLastName": "Maria Lewandowska",
+      "lastFirstName": "Lewandowska Maria",
+      "club": "ABC",
+      "active": true
+    },
+    {
+      "id": 20,
+      "firstName": "Barbara",
+      "lastName": "Wójcik",
+      "firstLastName": "Barbara Wójcik",
+      "lastFirstName": "Wójcik Barbara",
+      "club": "ABC",
+      "active": true
+    },
+    {
+      "id": 21,
+      "firstName": "Tomasz",
+      "lastName": "Malinowski",
+      "firstLastName": "Tomasz Malinowski",
+      "lastFirstName": "Malinowski Tomasz",
+      "club": "XYZ",
+      "active": true
+    }
+  ],
+  "clubs": [
+    {
+      "id": "ABC",
+      "name": "Klub Parlamentarny Przykład",
+      "membersCount": 3
+    },
+    {
+      "id": "XYZ",
+      "name": "Klub Poselski Wzór",
+      "membersCount": 2
+    }
+  ]
+}

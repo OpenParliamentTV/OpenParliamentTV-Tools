@@ -1,0 +1,46 @@
+{
+  "session": "10123",
+  "date": "2030-03-06",
+  "list": {
+    "proceedingNum": 123,
+    "date": "2030-03-06",
+    "statements": [
+      {
+        "num": 0,
+        "function": "",
+        "name": "Marszałek",
+        "memberID": 0,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-06T09:00:00",
+        "endDateTime": "2030-03-06T09:16:00"
+      },
+      {
+        "num": 1,
+        "function": "Poseł",
+        "name": "Anna Nowak",
+        "memberID": 11,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false
+      },
+      {
+        "num": 2,
+        "function": "Poseł",
+        "name": "Jan Kowalski",
+        "memberID": 12,
+        "rapporteur": false,
+        "secretary": false,
+        "unspoken": false,
+        "startDateTime": "2030-03-06T09:10:00",
+        "endDateTime": "2030-03-06T09:11:00"
+      }
+    ]
+  },
+  "statements": {
+    "0": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 2. dzień - Marszałek\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 2. dzień (06-03-2030)\r\n</h1>\r\n<p class=\"punkt-tytul\">\r\n\r\n</p>\r\n<p>    (Wznowienie posiedzenia o godz. 9 min 00)</p>\r\n<p>    (Na posiedzeniu przewodniczy wicemarszałek Sejmu Tomasz Malinowski)</p>\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Wznawiam posiedzenie.</p>\r\n<p>    Na sekretarzy dzisiejszych obrad powołuję posłów Annę Nowak oraz Piotra Zielińskiego. Informuję, że Senat przyjął bez poprawek ustawę o przykładach. Przechodzimy do oświadczeń poselskich, które nie mogą trwać dłużej niż 5 minut.</p>\r\n<p class=\"mowca-link\"><a name=\"001\" href=\"001\">Poseł Anna Nowak</a></p>\r\n\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Dziękuję.</p>\r\n<p class=\"mowca-link\"><a name=\"002\" href=\"002\">Poseł Jan Kowalski</a></p>\r\n\r\n<p class=\"marsz\">Wicemarszałek Tomasz Malinowski:</p>\r\n<p>    Dziękuję.</p>\r\n<p>    Na tym zakończyliśmy oświadczenia poselskie.</p>\r\n<p>    Na tym kończymy 123. posiedzenie Sejmu Rzeczypospolitej Polskiej. Protokół posiedzenia będzie wyłożony do przejrzenia w Sekretariacie Posiedzeń Sejmu. Porządek dzienny następnego posiedzenia zostanie paniom i panom posłom doręczony.</p>\r\n<p>    Zamykam posiedzenie.</p>\r\n<p>    (Wicemarszałek trzykrotnie uderza laską marszałkowską)</p>\r\n<p>    (Koniec posiedzenia o godz. 9 min 15)</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "1": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 2. dzień - Poseł Anna Nowak\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 2. dzień (06-03-2030)\r\n</h1>\r\n<p class=\"punkt-tytul\">\r\nOświadczenia.\r\n</p>\r\n\r\n<h2 class=\"mowca\">Poseł Anna Nowak:</h2>\r\n<p>    Panie Marszałku! Chcę przypomnieć o rocznicy powstania szkoły w Przykładowie.</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n",
+    "2": "<!DOCTYPE html>\r\n<html lang=\"pl\">\r\n<head>\r\n<title>10. kadencja,  123. posiedzenie, 2. dzień - Poseł Jan Kowalski\r\n</title>\r\n</head>\r\n<body>\r\n<blockquote>\r\n<h1>10. kadencja,  123. posiedzenie, 2. dzień (06-03-2030)\r\n</h1>\r\n<p class=\"punkt-tytul\">\r\nOświadczenia.\r\n</p>\r\n\r\n<h2 class=\"mowca\">Poseł Jan Kowalski:</h2>\r\n<p>    Panie Marszałku! Dziękuję strażakom ochotnikom z mojego okręgu. To wszystko.</p>\r\n</blockquote>\r\n</body>\r\n</html>\r\n"
+  }
+}

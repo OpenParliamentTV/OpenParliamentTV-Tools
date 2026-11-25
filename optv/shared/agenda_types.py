@@ -982,6 +982,38 @@ def classify_it(title: Optional[str], phase: Optional[str] = None,
 
 
 # ---------------------------------------------------------------------------
+# PL — Sejm (title of the agenda item as the record heads it)
+# ---------------------------------------------------------------------------
+
+# Matched against the item's title; first match wins. Readings of bills and
+# committee reports on them are debates and fall through to CORE_REGULAR. The
+# first three are the titles the parser gives what is said outside the items.
+_PL_PATTERNS: list[tuple[re.Pattern, str, str]] = [
+    (re.compile(r"^otwarcie posiedzenia", re.I), "PL-otwarcie_posiedzenia", CORE_OPENING),
+    (re.compile(r"^wznowienie posiedzenia", re.I), "PL-wznowienie_posiedzenia", CORE_PROCEDURAL),
+    (re.compile(r"^sprawy porządkowe", re.I), "PL-sprawy_porzadkowe", CORE_PROCEDURAL),
+    (re.compile(r"^pytania w sprawach bieżących", re.I), "PL-pytania_w_sprawach_biezacych", CORE_QA),
+    (re.compile(r"^informacja bieżąca", re.I), "PL-informacja_biezaca", CORE_CURRENT_AFFAIRS),
+    (re.compile(r"^oświadczenia\b", re.I), "PL-oswiadczenia_poselskie", CORE_REGULAR),
+    (re.compile(r"ustaw\w* budżetow|budżetu państwa", re.I), "PL-budzet", CORE_BUDGET),
+    (re.compile(r"programu działania rady ministrów|udzielenie\b.*\bwotum zaufania", re.I),
+     "PL-expose", CORE_GOVERNMENT_DECLARATION),
+    (re.compile(r"\bślubowani", re.I), "PL-slubowanie", CORE_OATH),
+    (re.compile(r"^(?:wybór|powołanie|odwołanie)\b", re.I), "PL-wybor", CORE_ELECTION),
+    (re.compile(r"^zmiany w skład(?:zie|ach) osobow", re.I), "PL-zmiany_w_skladach", CORE_PROCEDURAL),
+    (re.compile(r"^informacja (?:prezesa rady ministrów|rady ministrów|rządu|ministra)\b", re.I),
+     "PL-informacja_rzadu", CORE_BRIEFING),
+    (re.compile(r"^informacja\b|^sprawozdanie (?:z|o) (?:działalności|wykonani|stanie|realizacji)", re.I),
+     "PL-sprawozdanie", CORE_REPORT),
+]
+
+
+def classify_pl(title: Optional[str]) -> tuple[Optional[str], str]:
+    """Classify a Sejm agenda item by its title."""
+    return _match_title((title or "").strip(), _PL_PATTERNS)
+
+
+# ---------------------------------------------------------------------------
 # Convenience: write classification onto an agendaItem dict
 # ---------------------------------------------------------------------------
 

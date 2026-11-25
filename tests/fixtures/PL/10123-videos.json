@@ -1,0 +1,61 @@
+{
+  "session": "10123",
+  "days": {
+    "2030-03-05": [
+      {
+        "unid": "AAAA1111",
+        "title": "123. posiedzenie Sejmu X kadencji",
+        "type": "posiedzenie",
+        "room": "Sala Posiedzeń",
+        "transcribe": false,
+        "startDateTime": "2030-03-05T10:00:00",
+        "endDateTime": "2030-03-05T11:06:00",
+        "videoLink": "https://stream.example.org/stream/ENC01/AAAA1111/playlist.m3u8?start=1&stop=2",
+        "otherVideoLinks": [],
+        "playerLink": "https://sejm.example.org/Sejm10.nsf/transmisje_arch.xsp?unid=AAAA1111",
+        "playerLinkIFrame": "https://sejm.example.org/Sejm10.nsf/VideoFrame.xsp/AAAA1111"
+      },
+      {
+        "unid": "CCCC3333",
+        "title": "Sesja Sejmu Dzieci i Młodzieży",
+        "type": "posiedzenie",
+        "room": "Sala Posiedzeń",
+        "transcribe": false,
+        "startDateTime": "2030-03-05T12:00:00",
+        "endDateTime": "2030-03-05T14:00:00",
+        "videoLink": "https://stream.example.org/stream/ENC01/CCCC3333/playlist.m3u8?start=1&stop=2",
+        "otherVideoLinks": [],
+        "playerLink": "https://sejm.example.org/Sejm10.nsf/transmisje_arch.xsp?unid=CCCC3333",
+        "playerLinkIFrame": "https://sejm.example.org/Sejm10.nsf/VideoFrame.xsp/CCCC3333"
+      }
+    ],
+    "2030-03-06": [
+      {
+        "unid": "DDDD4444",
+        "title": "124. posiedzenie Sejmu X kadencji",
+        "type": "posiedzenie",
+        "room": "Sala Posiedzeń",
+        "transcribe": false,
+        "startDateTime": "2030-03-06T10:00:00",
+        "endDateTime": "2030-03-06T12:00:00",
+        "videoLink": "https://stream.example.org/stream/ENC01/DDDD4444/playlist.m3u8?start=1&stop=2",
+        "otherVideoLinks": [],
+        "playerLink": "https://sejm.example.org/Sejm10.nsf/transmisje_arch.xsp?unid=DDDD4444",
+        "playerLinkIFrame": "https://sejm.example.org/Sejm10.nsf/VideoFrame.xsp/DDDD4444"
+      },
+      {
+        "unid": "BBBB2222",
+        "title": "123.posiedzenie Sejmu X kadencji",
+        "type": "posiedzenie",
+        "room": "Sala Posiedzeń",
+        "transcribe": false,
+        "startDateTime": "2030-03-06T09:00:00",
+        "endDateTime": "2030-03-06T09:16:00",
+        "videoLink": "https://stream.example.org/stream/ENC01/BBBB2222/playlist.m3u8?start=1&stop=2",
+        "otherVideoLinks": [],
+        "playerLink": "https://sejm.example.org/Sejm10.nsf/transmisje_arch.xsp?unid=BBBB2222",
+        "playerLinkIFrame": "https://sejm.example.org/Sejm10.nsf/VideoFrame.xsp/BBBB2222"
+      }
+    ]
+  }
+}

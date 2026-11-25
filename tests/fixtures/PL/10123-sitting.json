@@ -1,0 +1,60 @@
+{
+  "session": "10123",
+  "sitting": {
+    "number": 123,
+    "dates": [
+      "2030-03-05",
+      "2030-03-06"
+    ],
+    "current": false,
+    "title": "123. Posiedzenie Sejmu RP w dniach 5 i 6 marca 2030 r.",
+    "agenda": "<div class=\"PorzadekObrad\"><ol><li><p><strong>Sprawozdanie</strong> Komisji Przykładowej o rządowym projekcie ustawy o przykładach.</p></li></ol></div>"
+  },
+  "votings": [
+    {
+      "term": 10,
+      "sitting": 123,
+      "sittingDay": 1,
+      "votingNumber": 1,
+      "date": "2030-03-05T10:08:30",
+      "title": "Pkt. 1 Sprawozdanie Komisji o rządowym projekcie ustawy o przykładach (druki nr 1 i 2)",
+      "topic": "poprawka 1",
+      "kind": "ELECTRONIC",
+      "yes": 250,
+      "no": 150,
+      "abstain": 0,
+      "totalVoted": 400,
+      "notParticipating": 60
+    },
+    {
+      "term": 10,
+      "sitting": 123,
+      "sittingDay": 1,
+      "votingNumber": 2,
+      "date": "2030-03-05T10:09:30",
+      "title": "Pkt. 1 Sprawozdanie Komisji o rządowym projekcie ustawy o przykładach (druki nr 1 i 2)",
+      "topic": "głosowanie nad całością projektu",
+      "kind": "ELECTRONIC",
+      "yes": 260,
+      "no": 140,
+      "abstain": 1,
+      "totalVoted": 401,
+      "notParticipating": 59
+    },
+    {
+      "term": 10,
+      "sitting": 123,
+      "sittingDay": 1,
+      "votingNumber": 3,
+      "date": "2030-03-05T10:11:30",
+      "title": "Pkt. 2 Wybór członka Komisji Przykładowej (druk nr 3)",
+      "topic": "wniosek",
+      "kind": "ELECTRONIC",
+      "yes": 399,
+      "no": 0,
+      "abstain": 0,
+      "totalVoted": 399,
+      "notParticipating": 61
+    }
+  ]
+}

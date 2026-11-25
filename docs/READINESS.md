@@ -26,6 +26,7 @@ Every parliament implemented in this repository, the level its implementation an
 | [`IT`](../optv/parliaments/IT/) | Camera dei deputati | 2 samples pass | in development | `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
 | [`NL`](../optv/parliaments/NL/) | Tweede Kamer | 2 samples pass | in development | `qc.whisper_coverage`, `qc.fidelity`, `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
 | [`NO`](../optv/parliaments/NO/) | Stortinget | 1 implemented | in development | `samples.speaker_wid` | – |
+| [`PL`](../optv/parliaments/PL/) | Sejm RP | 1 implemented | in development | `samples.stages`, `samples.timing` | – |
 | [`PT`](../optv/parliaments/PT/) | Assembleia da República | 1 implemented | in development | `samples.speaker_wid`, `samples.text_plausible` | – |
 | [`SE`](../optv/parliaments/SE/) | Sveriges Riksdag | 1 implemented | in development | `impl.tests`, `samples.speaker_wid` | – |
 | [`TW`](../optv/parliaments/TW/) | Legislative Yuan (立法院) | 1 implemented | in development | `samples.speaker_wid` | – |
@@ -379,6 +380,25 @@ Sample sessions: `22_11517`, `22_11518`, `22_11519` (642 speeches, 21.0 h of aud
 | Criterion | Gates level | Result | Detail |
 |---|---|---|---|
 | `samples.speaker_wid` | 2 | fail | share 0.866 against 0.95 |
+| `qc.reviewed` | 3 | not_evaluated | not attested |
+| `release.licence` | 3 | not_evaluated | not attested |
+| `release.platform` | 3 | not_evaluated | not attested |
+| `release.backfilled` | 4 | not_evaluated | not attested |
+| `release.live` | 5 | not_evaluated | not attested |
+
+### PL: Sejm RP
+
+Level 1 (implemented), in development. 11 of 21 criteria satisfied. Evaluated 2026-11-25 at `cf78c56`.
+
+Sample sessions: `10047`, `10049`, `10068` (1334 speeches, 48.6 h of audio).
+
+| Criterion | Gates level | Result | Detail |
+|---|---|---|---|
+| `samples.stages` | 2 | fail | 10047: no align; 10049: no align; 10068: no align |
+| `samples.timing` | 2 | fail | share 0.0 against 0.95 |
+| `qc.whisper_coverage` | 3 | not_evaluated | no Whisper transcripts on this machine |
+| `qc.fidelity` | 3 | not_evaluated | no Whisper transcripts on this machine |
+| `qc.mismatch` | 3 | not_evaluated | no Whisper transcripts on this machine |
 | `qc.reviewed` | 3 | not_evaluated | not attested |
 | `release.licence` | 3 | not_evaluated | not attested |
 | `release.platform` | 3 | not_evaluated | not attested |

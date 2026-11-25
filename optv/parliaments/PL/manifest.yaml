@@ -1,0 +1,39 @@
+name: "Sejm RP"
+language: pol                    # ISO 639-3 (locale stack)
+language_code: "pl"        # ISO 639-1 lowercase, the Stage-2 emission code (SHORTCODES.md §3)
+locale:
+  spacy_model: pl_core_news_md
+  aeneas_language: pol
+  entityfishing_language: pl            # informational: ner is not among the stages
+periods: [10]                    # the term (kadencja)
+# No ner: the entity-fishing service in use has no Polish knowledge base loaded.
+supported_stages: [download, parse, merge, nel, align]
+entity_dump_url: ""             # built locally via scraper/build_entity_dump.py
+default_retry_count: 10
+default_retry_delay_max: 10
+
+# Rights metadata emitted into Stage 2 (resolved by optv.parliaments.get_rights).
+# Both streams fall under the terms of the Sejm's information system: free use
+# with the source named ("System Informacyjny Sejmu"); the transmissions and the
+# archive of iTV Sejm may not be part of a commercial offer.
+media:
+  default:
+    creator: "Sejm RP"
+    license: "https://www.sejm.gov.pl/Sejm10.nsf/page.xsp/copyright"
+proceedings:
+  default:
+    creator: "Sejm RP"
+    license: "https://www.sejm.gov.pl/Sejm10.nsf/page.xsp/copyright"
+
+# Readiness tracking (python -m optv.scripts.readiness, docs/READINESS.md).
+# sample_sessions are the sessions processed end to end and evaluated.
+readiness:
+  sample_sessions:
+    - "10047"      # one day of third readings: 105 votes, held on the date sitting 46 ended
+    - "10049"      # two days: debates, question time, current affairs, a block of votes
+    - "10068"      # two days, the first until midnight
+  sample_run:
+    - sessions: ["10047", "10049", "10068"]
+      args: ["--period=10",
+             "--session", "10047", "--session", "10049", "--session", "10068",
+             "--limit-session", "^(10047|10049|10068)$"]
