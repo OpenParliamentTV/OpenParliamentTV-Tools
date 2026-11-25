@@ -1,0 +1,1117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Dokument xmlns:ns0="http://FT.PIP.Afskrift.Schemas" edixistatus="Foreløbig">
+ <MetaMeeting tingdokID="1">
+  <ParliamentarySession tingdokID="2">20261</ParliamentarySession>
+  <ParliamentaryGroup tingdokID="3">Folketinget</ParliamentaryGroup>
+  <MeetingNumber>50</MeetingNumber>
+  <DateOfSitting>2026-12-01T13:00:00</DateOfSitting>
+  <Location>Folketingssalen</Location>
+ </MetaMeeting>
+ <TitelGruppe>
+  <Titel>
+   <Linea>
+    <Char>50. møde</Char>
+   </Linea>
+  </Titel>
+  <UnderTitel>
+   <Linea>
+    <Char>Tirsdag den 1. december 2026 kl. 13.00</Char>
+   </Linea>
+  </UnderTitel>
+ </TitelGruppe>
+ <DagsordenPunkt>
+  <MetaFTAgendaItem>
+   <ItemNo>0</ItemNo>
+   <FTCase/>
+   <FTCaseNumber/>
+   <FTCaseType>FM</FTCaseType>
+   <FTCaseStage/>
+   <ShortTitle>Punkt 0</ShortTitle>
+  </MetaFTAgendaItem>
+  <PunktTekst>
+   <Exitus>
+    <Linea>
+     <Char/>
+    </Linea>
+   </Exitus>
+  </PunktTekst>
+  <Aktivitet>
+   <Rubrica>
+    <Linea>
+     <Char>Meddelelser fra formanden</Char>
+    </Linea>
+   </Rubrica>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9001">
+      <OratorFirstName>Dorte</OratorFirstName>
+      <OratorLastName>Lund</OratorLastName>
+      <GroupNameShort>M</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Formanden</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:00:05</StartDateTime>
+      <EndDateTime>2026-12-01T13:00:35</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Mødet er åbnet.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+     <TekstGruppe>
+      <Exitus formaForma="NormalLuft">
+       <Linea>
+        <Char>I dag er der følgende anmeldelse:</Char>
+       </Linea>
+      </Exitus>
+      <Exitus formaForma="NormalLuft">
+       <Linea>
+        <Char>Lovforslag nr.</Char>
+       </Linea>
+       <Linea>
+        <Char>L 5 (Forslag til lov om eksempler).</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+  </Aktivitet>
+ </DagsordenPunkt>
+ <DagsordenPunkt>
+  <MetaFTAgendaItem>
+   <ItemNo>1</ItemNo>
+   <ShortTitle>Besvarelse af oversendte spørgsmål til ministrene (spørgetid).</ShortTitle>
+  </MetaFTAgendaItem>
+  <PunktTekst>
+   <PreTekst>
+    <Exitus>
+     <Linea>
+      <Char>Det første punkt på dagsordenen er:</Char>
+     </Linea>
+    </Exitus>
+   </PreTekst>
+   <Exitus>
+    <Linea>
+     <Char formaChar="Bold">1) Besvarelse af oversendte spørgsmål til ministrene (spørgetid).</Char>
+    </Linea>
+   </Exitus>
+  </PunktTekst>
+  <Aktivitet>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9001">
+      <OratorFirstName>Dorte</OratorFirstName>
+      <OratorLastName>Lund</OratorLastName>
+      <GroupNameShort>M</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Formanden</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:00:35</StartDateTime>
+      <EndDateTime>2026-12-01T13:00:52</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Vi starter med et spørgsmål til testministeren, stillet af fru Anna Holm.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+  </Aktivitet>
+  <Aktivitet>
+   <DagsordenUnderpunkt>
+    <MetaFTAgendaSubItem>
+     <SubItemNo>1</SubItemNo>
+     <FTCase/>
+     <FTCaseNumber>11</FTCaseNumber>
+     <FTCaseType>S</FTCaseType>
+     <FTCaseStage/>
+     <ShortTitle>Spm. nr. S 11: Om eksempler.</ShortTitle>
+    </MetaFTAgendaSubItem>
+    <PunktTekst>
+     <Exitus>
+      <Linea>
+       <Char formaChar="Bold">Spm. nr. S 11</Char>
+      </Linea>
+     </Exitus>
+     <Exitus>
+      <Linea>
+       <Char>1) Til testministeren af:</Char>
+      </Linea>
+     </Exitus>
+     <Exitus>
+      <Linea>
+       <Char formaChar="Bold">Anna Holm</Char>
+       <Char> (S):</Char>
+      </Linea>
+     </Exitus>
+     <Exitus>
+      <Linea>
+       <Char>Vil ministeren give et eksempel?</Char>
+      </Linea>
+     </Exitus>
+    </PunktTekst>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9001">
+       <OratorFirstName>Dorte</OratorFirstName>
+       <OratorLastName>Lund</OratorLastName>
+       <GroupNameShort>M</GroupNameShort>
+       <OratorRole>formand</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Formanden</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:00:52</StartDateTime>
+       <EndDateTime>2026-12-01T13:00:55</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Værsgo.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9003">
+       <OratorFirstName>Anna</OratorFirstName>
+       <OratorLastName>Holm</OratorLastName>
+       <GroupNameShort>S</GroupNameShort>
+       <OratorRole>medlem</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Anna Holm</Char>
+        <Char> (S)</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:00:55</StartDateTime>
+       <EndDateTime>2026-12-01T13:01:15</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Tak for det, formand.</Char>
+        </Linea>
+        <Linea>
+         <Char>Vil ministeren give et eksempel?</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9001">
+       <OratorFirstName>Dorte</OratorFirstName>
+       <OratorLastName>Lund</OratorLastName>
+       <GroupNameShort>M</GroupNameShort>
+       <OratorRole>formand</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Formanden</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:01:15</StartDateTime>
+       <EndDateTime>2026-12-01T13:01:17</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Ministeren.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9006">
+       <OratorFirstName>Carla</OratorFirstName>
+       <OratorLastName>Dam</OratorLastName>
+       <GroupNameShort/>
+       <OratorRole>minister</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Testministeren</Char>
+        <Char> (Carla Dam)</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:01:17</StartDateTime>
+       <EndDateTime>2026-12-01T13:02:17</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Tak for spørgsmålet.</Char>
+        </Linea>
+        <Linea>
+         <Char>Det vil jeg gerne, f.eks.</Char>
+        </Linea>
+        <Linea>
+         <Char>i dag.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+      <TekstGruppe>
+       <Exitus formaForma="NormalInd">
+        <Linea>
+         <Char>Eksemplet er godt.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9001">
+       <OratorFirstName>Dorte</OratorFirstName>
+       <OratorLastName>Lund</OratorLastName>
+       <GroupNameShort>M</GroupNameShort>
+       <OratorRole>formand</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Formanden</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:02:17</StartDateTime>
+       <EndDateTime>2026-12-01T13:02:19</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Spørgeren.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9003">
+       <OratorFirstName>Anna</OratorFirstName>
+       <OratorLastName>Holm</OratorLastName>
+       <GroupNameShort>S</GroupNameShort>
+       <OratorRole>medlem</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Anna Holm</Char>
+        <Char> (S)</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:02:19</StartDateTime>
+       <EndDateTime>2026-12-01T13:02:29</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Tak.</Char>
+        </Linea>
+        <Linea>
+         <Char>Kan ministeren uddybe det?</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9001">
+       <OratorFirstName>Dorte</OratorFirstName>
+       <OratorLastName>Lund</OratorLastName>
+       <GroupNameShort>M</GroupNameShort>
+       <OratorRole>formand</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Formanden</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:02:29</StartDateTime>
+       <EndDateTime>2026-12-01T13:02:31</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Ministeren.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9006">
+       <OratorFirstName>Carla</OratorFirstName>
+       <OratorLastName>Dam</OratorLastName>
+       <GroupNameShort/>
+       <OratorRole>minister</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Testministeren</Char>
+        <Char> (Carla Dam)</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:02:31</StartDateTime>
+       <EndDateTime>2026-12-01T13:03:01</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Ja.</Char>
+        </Linea>
+        <Linea>
+         <Char>Der kommer flere eksempler.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+   </DagsordenUnderpunkt>
+   <DagsordenUnderpunkt>
+    <MetaFTAgendaSubItem>
+     <SubItemNo>2</SubItemNo>
+     <FTCase/>
+     <FTCaseNumber>12</FTCaseNumber>
+     <FTCaseType>S</FTCaseType>
+     <FTCaseStage/>
+     <ShortTitle>Spm. nr. S 12: Om flere eksempler.</ShortTitle>
+    </MetaFTAgendaSubItem>
+    <PunktTekst>
+     <Exitus>
+      <Linea>
+       <Char formaChar="Bold">Spm. nr. S 12</Char>
+      </Linea>
+     </Exitus>
+     <Exitus>
+      <Linea>
+       <Char>2) Til testministeren af:</Char>
+      </Linea>
+     </Exitus>
+     <Exitus>
+      <Linea>
+       <Char formaChar="Bold">Bo Friis</Char>
+       <Char> (V):</Char>
+      </Linea>
+     </Exitus>
+     <Exitus>
+      <Linea>
+       <Char>Hvor mange eksempler findes der?</Char>
+      </Linea>
+     </Exitus>
+    </PunktTekst>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9001">
+       <OratorFirstName>Dorte</OratorFirstName>
+       <OratorLastName>Lund</OratorLastName>
+       <GroupNameShort>M</GroupNameShort>
+       <OratorRole>formand</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Formanden</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:03:01</StartDateTime>
+       <EndDateTime>2026-12-01T13:03:04</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Værsgo.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9004">
+       <OratorFirstName>Bo</OratorFirstName>
+       <OratorLastName>Friis</OratorLastName>
+       <GroupNameShort>V</GroupNameShort>
+       <OratorRole>medlem</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Bo Friis</Char>
+        <Char> (V)</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:03:04</StartDateTime>
+       <EndDateTime>2026-12-01T13:03:24</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Tak.</Char>
+        </Linea>
+        <Linea>
+         <Char>Hvor mange eksempler findes der?</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+    <Tale>
+     <Taler>
+      <MetaSpeakerMP tingdokID="9001">
+       <OratorFirstName>Dorte</OratorFirstName>
+       <OratorLastName>Lund</OratorLastName>
+       <GroupNameShort>M</GroupNameShort>
+       <OratorRole>formand</OratorRole>
+      </MetaSpeakerMP>
+      <TalerTitel>
+       <Linea>
+        <Char formaChar="Bold">Formanden</Char>
+        <Char/>
+       </Linea>
+      </TalerTitel>
+     </Taler>
+     <TaleSegment>
+      <MetaSpeechSegment>
+       <LastModified>2026-12-01T18:00:00</LastModified>
+       <EdixiStatus>Released</EdixiStatus>
+       <StartDateTime>2026-12-01T13:03:24</StartDateTime>
+       <EndDateTime>2026-12-01T13:03:30</EndDateTime>
+      </MetaSpeechSegment>
+      <TekstGruppe>
+       <Exitus>
+        <Linea>
+         <Char>Tak.</Char>
+        </Linea>
+        <Linea>
+         <Char>Spørgetiden er afsluttet.</Char>
+        </Linea>
+       </Exitus>
+      </TekstGruppe>
+     </TaleSegment>
+    </Tale>
+   </DagsordenUnderpunkt>
+  </Aktivitet>
+ </DagsordenPunkt>
+ <DagsordenPunkt>
+  <MetaFTAgendaItem>
+   <ItemNo>2</ItemNo>
+   <FTCase/>
+   <FTCaseNumber>5</FTCaseNumber>
+   <FTCaseType>L</FTCaseType>
+   <FTCaseStage>BEH1</FTCaseStage>
+   <ShortTitle>1. behandling af L 5: Om eksempler.</ShortTitle>
+  </MetaFTAgendaItem>
+  <PunktTekst>
+   <PreTekst>
+    <Exitus>
+     <Linea>
+      <Char>Det næste punkt på dagsordenen er:</Char>
+     </Linea>
+    </Exitus>
+   </PreTekst>
+   <Exitus>
+    <Linea>
+     <Char formaChar="Bold">2) 1. behandling af lovforslag nr. L 5:</Char>
+    </Linea>
+   </Exitus>
+   <Exitus>
+    <Linea>
+     <Char formaChar="Bold">Forslag til lov om eksempler.</Char>
+    </Linea>
+   </Exitus>
+   <Exitus>
+    <Linea>
+     <Char>Af testministeren (Carla Dam).</Char>
+    </Linea>
+   </Exitus>
+   <Exitus>
+    <Linea>
+     <Char>(Fremsættelse 20.11.2026).</Char>
+    </Linea>
+   </Exitus>
+  </PunktTekst>
+  <Aktivitet>
+   <Rubrica>
+    <Linea>
+     <Char>Forhandling</Char>
+    </Linea>
+   </Rubrica>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9002">
+      <OratorFirstName>Erik</OratorFirstName>
+      <OratorLastName>Mose</OratorLastName>
+      <GroupNameShort>V</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Den fg. formand</Char>
+       <Char> (Erik Mose)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:03:30</StartDateTime>
+      <EndDateTime>2026-12-01T13:03:50</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Forhandlingen er åbnet.</Char>
+       </Linea>
+       <Linea>
+        <Char>Den første, der får ordet, er fru Anna Holm.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9003">
+      <OratorFirstName>Anna</OratorFirstName>
+      <OratorLastName>Holm</OratorLastName>
+      <GroupNameShort>S</GroupNameShort>
+      <OratorRole>medlem</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Anna Holm</Char>
+       <Char> (S)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleType>
+     <Linea>
+      <Char>Ordfører</Char>
+     </Linea>
+    </TaleType>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:03:50</StartDateTime>
+      <EndDateTime>2026-12-01T13:08:50</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Tak for ordet.</Char>
+       </Linea>
+       <Linea>
+        <Char>Lovforslaget handler om eksempler.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+     <TekstGruppe>
+      <Exitus formaForma="NormalInd">
+       <Linea>
+        <Char>Vi støtter det.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:08:50</StartDateTime>
+      <EndDateTime>2026-12-01T13:10:50</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Det gælder også på Færøerne og i Grønland.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9002">
+      <OratorFirstName>Erik</OratorFirstName>
+      <OratorLastName>Mose</OratorLastName>
+      <GroupNameShort>V</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Den fg. formand</Char>
+       <Char> (Erik Mose)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:10:50</StartDateTime>
+      <EndDateTime>2026-12-01T13:10:55</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Tak til ordføreren.</Char>
+       </Linea>
+       <Linea>
+        <Char>Den næste er fru Frida Olsen.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9005">
+      <OratorFirstName>Frida</OratorFirstName>
+      <OratorLastName>Olsen</OratorLastName>
+      <GroupNameShort>IA</GroupNameShort>
+      <OratorRole>medlem</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Frida Olsen</Char>
+       <Char> (IA)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleType>
+     <Linea>
+      <Char>Ordfører</Char>
+     </Linea>
+    </TaleType>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:10:55</StartDateTime>
+      <EndDateTime>2026-12-01T13:13:55</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char formaChar="Italic">[Grønlandsk transskription og oversættelse til dansk er under udarbejdelse]</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9002">
+      <OratorFirstName>Erik</OratorFirstName>
+      <OratorLastName>Mose</OratorLastName>
+      <GroupNameShort>V</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Den fg. formand</Char>
+       <Char> (Erik Mose)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:13:55</StartDateTime>
+      <EndDateTime>2026-12-01T13:14:00</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Tak.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP>
+      <OratorFirstName>Pause</OratorFirstName>
+      <OratorLastName>Pause</OratorLastName>
+      <GroupNameShort>Pause</GroupNameShort>
+      <OratorRole>Pause</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:14:00</StartDateTime>
+      <EndDateTime>2026-12-01T13:20:00</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Mødet er udsat.</Char>
+       </Linea>
+       <Linea>
+        <Char>(Kl.</Char>
+       </Linea>
+       <Linea>
+        <Char>13:14).</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9002">
+      <OratorFirstName>Erik</OratorFirstName>
+      <OratorLastName>Mose</OratorLastName>
+      <GroupNameShort>V</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Den fg. formand</Char>
+       <Char> (Erik Mose)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:20:00</StartDateTime>
+      <EndDateTime>2026-12-01T13:20:04</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Mødet er genoptaget.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9006">
+      <OratorFirstName>Carla</OratorFirstName>
+      <OratorLastName>Dam</OratorLastName>
+      <GroupNameShort/>
+      <OratorRole>minister</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Testministeren</Char>
+       <Char> (Carla Dam)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:20:04</StartDateTime>
+      <EndDateTime>2026-12-01T13:22:04</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Tak for debatten.</Char>
+       </Linea>
+       <Linea>
+        <Char>Eksemplerne mindsker udledningen af CO</Char>
+        <Char formaChar="Subscript">2</Char>
+        <Char> betydeligt.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9002">
+      <OratorFirstName>Erik</OratorFirstName>
+      <OratorLastName>Mose</OratorLastName>
+      <GroupNameShort>V</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Den fg. formand</Char>
+       <Char> (Erik Mose)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:22:04</StartDateTime>
+      <EndDateTime>2026-12-01T13:22:24</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Forhandlingen er sluttet.</Char>
+       </Linea>
+       <Linea>
+        <Char>Jeg foreslår, at lovforslaget henvises til Testudvalget.</Char>
+       </Linea>
+       <Linea>
+        <Char>Det er vedtaget.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+  </Aktivitet>
+ </DagsordenPunkt>
+ <DagsordenPunkt>
+  <MetaFTAgendaItem>
+   <ItemNo>0</ItemNo>
+   <FTCase/>
+   <FTCaseNumber/>
+   <FTCaseType>FM</FTCaseType>
+   <FTCaseStage/>
+   <ShortTitle>Punkt 0</ShortTitle>
+  </MetaFTAgendaItem>
+  <PunktTekst>
+   <Exitus>
+    <Linea>
+     <Char/>
+    </Linea>
+   </Exitus>
+  </PunktTekst>
+  <Aktivitet>
+   <Rubrica>
+    <Linea>
+     <Char>Meddelelser fra formanden</Char>
+    </Linea>
+   </Rubrica>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP tingdokID="9002">
+      <OratorFirstName>Erik</OratorFirstName>
+      <OratorLastName>Mose</OratorLastName>
+      <GroupNameShort>V</GroupNameShort>
+      <OratorRole>formand</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char formaChar="Bold">Den fg. formand</Char>
+       <Char> (Erik Mose)</Char>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:22:24</StartDateTime>
+      <EndDateTime>2026-12-01T13:22:40</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Der er ikke mere at foretage i dette møde.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+  </Aktivitet>
+  <Aktivitet>
+   <Rubrica>
+    <Linea>
+     <Char>Skriftlige meddelelser fra formanden</Char>
+    </Linea>
+   </Rubrica>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP>
+      <OratorFirstName/>
+      <OratorLastName/>
+      <GroupNameShort/>
+      <OratorRole/>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:22:40</StartDateTime>
+      <EndDateTime>2026-12-01T13:22:44</EndDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Testudvalget har afgivet beretning om eksempler.</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+     <TekstGruppe>
+      <Exitus formaForma="NormalVenstre">
+       <Linea>
+        <Char>(Beretning nr.</Char>
+       </Linea>
+       <Linea>
+        <Char>1).</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+  </Aktivitet>
+  <Aktivitet>
+   <Tale>
+    <Taler>
+     <MetaSpeakerMP>
+      <OratorFirstName>MødeSlut</OratorFirstName>
+      <OratorLastName>MødeSlut</OratorLastName>
+      <GroupNameShort>MødeSlut</GroupNameShort>
+      <OratorRole>MødeSlut</OratorRole>
+     </MetaSpeakerMP>
+     <TalerTitel>
+      <Linea>
+       <Char/>
+      </Linea>
+     </TalerTitel>
+    </Taler>
+    <TaleSegment>
+     <MetaSpeechSegment>
+      <LastModified>2026-12-01T18:00:00</LastModified>
+      <EdixiStatus>Released</EdixiStatus>
+      <StartDateTime>2026-12-01T13:22:44</StartDateTime>
+     </MetaSpeechSegment>
+     <TekstGruppe>
+      <Exitus>
+       <Linea>
+        <Char>Mødet er hævet.</Char>
+       </Linea>
+       <Linea>
+        <Char>(Kl.</Char>
+       </Linea>
+       <Linea>
+        <Char>13:22).</Char>
+       </Linea>
+      </Exitus>
+     </TekstGruppe>
+    </TaleSegment>
+   </Tale>
+  </Aktivitet>
+ </DagsordenPunkt>
+</Dokument>

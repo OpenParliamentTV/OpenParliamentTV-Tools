@@ -1,0 +1,36 @@
+name: "Folketinget"
+language: dan                    # ISO 639-3 (locale stack)
+language_code: "da"        # ISO 639-1 lowercase, the Stage-2 emission code (SHORTCODES.md §3)
+locale:
+  spacy_model: da_core_news_md
+  aeneas_language: dan
+  entityfishing_language: da            # informational: ner is not among the stages
+periods: [2026]                 # the year the Folketing was elected; see common.py
+# No ner: the entity-fishing service in use does not support Danish.
+supported_stages: [download, parse, merge, nel, align]
+entity_dump_url: ""             # built locally via scraper/build_entity_dump.py
+default_retry_count: 10
+default_retry_delay_max: 10
+
+# Rights metadata emitted into Stage 2 (resolved by optv.parliaments.get_rights).
+media:
+  default:
+    creator: "Folketinget"
+    license: "https://www.ft.dk/da/aktuelt/tv-fra-folketinget/deling-og-rettigheder"   # page of the Folketing's TV licence terms
+proceedings:
+  default:
+    creator: "Folketinget"
+    license: "https://www.ft.dk/da/dokumenter/aabne_data"   # page of the terms of use of the Folketing's open data
+
+# Readiness tracking (python -m optv.scripts.readiness, docs/READINESS.md).
+# sample_sessions are the sessions processed end to end and evaluated.
+readiness:
+  sample_sessions:
+    - "20261-007"     # a Wednesday: the ministers' question time, then first readings
+    - "20261-010"     # a Friday: first readings
+    - "20261-019"     # a Tuesday: a motion, the debate on a minister's statement; seven speeches in Greenlandic still without text
+  sample_run:
+    - sessions: ["20261-007", "20261-010", "20261-019"]
+      args: ["--period=2026",
+             "--session", "20261-007", "--session", "20261-010", "--session", "20261-019",
+             "--limit-session", "^(20261-007|20261-010|20261-019)$"]

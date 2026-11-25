@@ -19,6 +19,7 @@ Every parliament implemented in this repository, the level its implementation an
 | [`DE-SH`](../optv/parliaments/DE-SH/) | Landtag Schleswig-Holstein | 1 implemented | in development | `samples.speaker_wid` | – |
 | [`DE-SN`](../optv/parliaments/DE-SN/) | Sächsischer Landtag | 1 implemented | in development | `samples.stages`, `samples.import_gate`, `samples.speaker_wid` | – |
 | [`DE-ST`](../optv/parliaments/DE-ST/) | Landtag von Sachsen-Anhalt | 1 implemented | in development | `samples.speaker_wid` | – |
+| [`DK`](../optv/parliaments/DK/) | Folketinget | 1 implemented | in development | `samples.stages`, `samples.timing` | – |
 | [`ES`](../optv/parliaments/ES/) | Congreso de los Diputados | 1 implemented | in development | `samples.speaker_wid`, `samples.timing` | – |
 | [`EU`](../optv/parliaments/EU/) | European Parliament | 2 samples pass | in development | `qc.whisper_coverage`, `qc.fidelity`, `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
 | [`FI`](../optv/parliaments/FI/) | Eduskunta | 2 samples pass | in development | `qc.whisper_coverage`, `qc.fidelity`, `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
@@ -263,6 +264,25 @@ Sample sessions: `08105`, `08106`, `08107`, `09001`, `09002` (307 speeches, 31.0
 | `qc.whisper_coverage` | 3 | fail | share 0.87 against 0.95; 08105: 132 of 133, 09001: 0 of 24, 09002: 0 of 15 |
 | `qc.fidelity` | 3 | not_evaluated | no QC figures for 09001, 09002 |
 | `qc.mismatch` | 3 | not_evaluated | no QC figures for 09001, 09002 |
+| `qc.reviewed` | 3 | not_evaluated | not attested |
+| `release.licence` | 3 | not_evaluated | not attested |
+| `release.platform` | 3 | not_evaluated | not attested |
+| `release.backfilled` | 4 | not_evaluated | not attested |
+| `release.live` | 5 | not_evaluated | not attested |
+
+### DK: Folketinget
+
+Level 1 (implemented), in development. 11 of 21 criteria satisfied. Evaluated 2026-11-24 at `cf78c56`.
+
+Sample sessions: `20261-007`, `20261-010`, `20261-019` (574 speeches, 12.9 h of audio).
+
+| Criterion | Gates level | Result | Detail |
+|---|---|---|---|
+| `samples.stages` | 2 | fail | 20261-007: no align; 20261-010: no align; 20261-019: no align |
+| `samples.timing` | 2 | fail | share 0.0 against 0.95 |
+| `qc.whisper_coverage` | 3 | not_evaluated | no Whisper transcripts on this machine |
+| `qc.fidelity` | 3 | not_evaluated | no Whisper transcripts on this machine |
+| `qc.mismatch` | 3 | not_evaluated | no Whisper transcripts on this machine |
 | `qc.reviewed` | 3 | not_evaluated | not attested |
 | `release.licence` | 3 | not_evaluated | not attested |
 | `release.platform` | 3 | not_evaluated | not attested |

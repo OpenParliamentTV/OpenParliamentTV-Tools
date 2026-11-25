@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+ <channel>
+  <title>Møder fra salen</title>
+  <item>
+   <title>Møde i salen: Onsdag den 02. december 2026</title>
+   <link>http://cdn.example.org/entryId/1_audio051/x.mp3</link>
+   <pubDate>Wed, 02 Dec 2026 13:00:00 +0100</pubDate>
+   <description>
+		Møde nr. 51 i salen
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_audio051/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>01:00:00</itunes:duration>
+  </item>
+  <item>
+   <title>Møde i salen (m. tegnsprog): Tirsdag den 01. december 2026</title>
+   <link>http://cdn.example.org/entryId/1_sign050/x.mp3</link>
+   <pubDate>Tue, 01 Dec 2026 13:00:00 +0100</pubDate>
+   <description>
+		Møde nr. 50 i salen - Debat med tegnsprogstolkning
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_sign050/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>01:00:00</itunes:duration>
+  </item>
+  <item>
+   <title>Møde i salen: Tirsdag den 01. december 2026</title>
+   <link>http://cdn.example.org/entryId/1_audio050/x.mp3</link>
+   <pubDate>Tue, 01 Dec 2026 13:00:00 +0100</pubDate>
+   <description>
+		Møde nr. 50 i salen
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_audio050/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>00:25:00</itunes:duration>
+  </item>
+  <item>
+   <title>Møde i salen: Tirsdag den 01. december 2026</title>
+   <link>http://cdn.example.org/entryId/1_sign049/x.mp3</link>
+   <pubDate>Tue, 01 Dec 2026 09:00:00 +0100</pubDate>
+   <description>
+		Møde nr. 49 i salen (med tegnsprogstolkning)
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_sign049/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>01:00:00</itunes:duration>
+  </item>
+  <item>
+   <title>Møde i Salen: Mandag den 30. november 2026</title>
+   <link>http://cdn.example.org/entryId/1_audio048/x.mp3</link>
+   <pubDate>Mon, 30 Nov 2026 10:00:00 +0100</pubDate>
+   <description>
+		Møde i Salen
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_audio048/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>01:00:00</itunes:duration>
+  </item>
+  <item>
+   <title>Møde i salen: Fredag den 27. november 2026</title>
+   <link>http://cdn.example.org/entryId/1_audio047/x.mp3</link>
+   <pubDate>Fri, 27 Nov 2026 08:00:00 +0100</pubDate>
+   <description>
+		Møde i salen nr. 47 – Afslutningsdebat
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_audio047/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>01:00:00</itunes:duration>
+  </item>
+  <item>
+   <title>Gudstjeneste i Christiansborg Slotskirke: Tirsdag den 06. oktober 2026</title>
+   <link>http://cdn.example.org/entryId/1_church/x.mp3</link>
+   <pubDate>Tue, 06 Oct 2026 09:40:00 +0200</pubDate>
+   <description>
+		Folketingets åbning - gudstjeneste
+
+1) Et punkt.
+
+	</description>
+   <enclosure url="http://cdn.example.org/p/1/sp/0/playManifest/entryId/1_church/protocol/http/flavorParamIds/0/format/url/x.mp3" length="1" type="audio/mp3"/>
+   <itunes:duration>01:00:00</itunes:duration>
+  </item>
+ </channel>
+</rss>

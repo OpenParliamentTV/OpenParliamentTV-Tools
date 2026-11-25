@@ -1,0 +1,140 @@
+{
+  "session": "20261-050",
+  "feedItem": {
+    "title": "Møde i salen: Tirsdag den 01. december 2026",
+    "heading": "Møde nr. 50 i salen",
+    "published": "2026-12-01T13:00:00",
+    "number": 50,
+    "signLanguage": false,
+    "audioEntryId": "1_audio050",
+    "duration": "00:25:00"
+  },
+  "audioEntry": {
+    "id": "1_audio050",
+    "name": "1_video050_cut.mp3",
+    "referenceId": "1_video050",
+    "mediaType": 5,
+    "status": 2,
+    "createdAt": 1796156370,
+    "duration": 1500,
+    "msDuration": 1500000
+  },
+  "videoEntry": {
+    "id": "1_video050",
+    "name": "Møde i salen",
+    "description": "Møde nr. 50 i salen",
+    "referenceId": "990050",
+    "mediaType": 1,
+    "status": 2,
+    "createdAt": 1796126370,
+    "updatedAt": 1796146370,
+    "duration": 1500,
+    "msDuration": 1500000
+  },
+  "flavors": [
+    {
+      "id": "1_src",
+      "flavorParamsId": 0,
+      "fileExt": "mov",
+      "containerFormat": "isom",
+      "width": 1920,
+      "height": 1080,
+      "bitrate": 13000,
+      "size": 2470000,
+      "isOriginal": true,
+      "status": 2,
+      "tags": "source"
+    },
+    {
+      "id": "1_360",
+      "flavorParamsId": 487041,
+      "fileExt": "mp4",
+      "containerFormat": "isom",
+      "width": 640,
+      "height": 360,
+      "bitrate": 433,
+      "size": 82270,
+      "isOriginal": false,
+      "status": 2,
+      "tags": "web"
+    },
+    {
+      "id": "1_432a",
+      "flavorParamsId": 1979861,
+      "fileExt": "mp4",
+      "containerFormat": "isom",
+      "width": 768,
+      "height": 432,
+      "bitrate": 1334,
+      "size": 253460,
+      "isOriginal": false,
+      "status": 2,
+      "tags": "web"
+    },
+    {
+      "id": "1_720a",
+      "flavorParamsId": 487071,
+      "fileExt": "mp4",
+      "containerFormat": "isom",
+      "width": 1280,
+      "height": 720,
+      "bitrate": 1366,
+      "size": 259540,
+      "isOriginal": false,
+      "status": 2,
+      "tags": "web"
+    },
+    {
+      "id": "1_720b",
+      "flavorParamsId": 487081,
+      "fileExt": "mp4",
+      "containerFormat": "isom",
+      "width": 1280,
+      "height": 720,
+      "bitrate": 1763,
+      "size": 334970,
+      "isOriginal": false,
+      "status": 2,
+      "tags": "web"
+    },
+    {
+      "id": "1_1080",
+      "flavorParamsId": 487091,
+      "fileExt": "mp4",
+      "containerFormat": "isom",
+      "width": 1920,
+      "height": 1080,
+      "bitrate": 4000,
+      "size": 760000,
+      "isOriginal": false,
+      "status": 2,
+      "tags": "web"
+    },
+    {
+      "id": "1_540x",
+      "flavorParamsId": 487061,
+      "fileExt": "mp4",
+      "containerFormat": "isom",
+      "width": 960,
+      "height": 540,
+      "bitrate": 793,
+      "size": 150670,
+      "isOriginal": false,
+      "status": 4,
+      "tags": "web"
+    },
+    {
+      "id": "1_mp3",
+      "flavorParamsId": 1784071,
+      "fileExt": "mp3",
+      "containerFormat": "isom",
+      "width": 0,
+      "height": 0,
+      "bitrate": 128,
+      "size": 24320,
+      "isOriginal": false,
+      "status": 2,
+      "tags": "web"
+    }
+  ]
+}

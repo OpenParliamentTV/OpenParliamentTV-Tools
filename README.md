@@ -135,6 +135,7 @@ An opt-in QC toolset cross-checks output without touching pipeline data. It has 
 | [`DE-SH`](optv/parliaments/DE-SH/) | Landtag Schleswig-Holstein | regional | [Data-DE-SH](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-DE-SH) | in development |
 | [`DE-SN`](optv/parliaments/DE-SN/) | Sächsischer Landtag | regional | [Data-DE-SN](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-DE-SN) | in development |
 | [`DE-ST`](optv/parliaments/DE-ST/) | Landtag von Sachsen-Anhalt | regional | [Data-DE-ST](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-DE-ST) | in development |
+| [`DK`](optv/parliaments/DK/) | Folketinget | national | [Data-DK](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-DK) | in development |
 | [`ES`](optv/parliaments/ES/) | Congreso de los Diputados | national | [Data-ES](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-ES) | in development |
 | [`EU`](optv/parliaments/EU/) | European Parliament | supranational | [Data-EU](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-EU) | in development |
 | [`FI`](optv/parliaments/FI/) | Eduskunta | national | [Data-FI](https://github.com/OpenParliamentTV/OpenParliamentTV-Data-FI) | in development |

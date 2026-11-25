@@ -982,6 +982,40 @@ def classify_it(title: Optional[str], phase: Optional[str] = None,
 
 
 # ---------------------------------------------------------------------------
+# DK — Folketinget (case type of the agenda item in the transcript, and its title)
+# ---------------------------------------------------------------------------
+
+# Matched against the agenda item's title; first match wins. Bills (L), motions
+# (B) and interpellations (F) are debates and fall through to CORE_REGULAR.
+_DK_TITLE_PATTERNS: list[tuple[re.Pattern, str]] = [
+    (re.compile(r"\bspørgetime\b", re.I), CORE_GOVERNMENT_QUESTIONING),      # the prime minister's question hour
+    (re.compile(r"\bspørgetid\b|^\s*spm\.\s*nr\.", re.I), CORE_QA),          # the ministers' weekly question time
+    (re.compile(r"\bfinanslov", re.I), CORE_BUDGET),
+    (re.compile(r"^\s*valg af\b", re.I), CORE_ELECTION),
+    (re.compile(r"spørgsmål om (?:meddelelse af orlov|fremme af forespørgsel)", re.I), CORE_PROCEDURAL),
+    (re.compile(r"^\s*indstilling fra\b", re.I), CORE_RECOMMENDATION),
+    (re.compile(r"\bredegørelse", re.I), CORE_GOVERNMENT_DECLARATION),       # a minister's statement and its debate
+    (re.compile(r"meddelelser fra formanden", re.I), CORE_PROCEDURAL),
+]
+
+# The case type of an item whose title decides nothing.
+_DK_CASE_TYPE_MAP: dict[str, str] = {
+    "FM": CORE_PROCEDURAL,                  # the chair's announcements
+    "S": CORE_QA,                           # a question of the question time
+    "R": CORE_GOVERNMENT_DECLARATION,
+}
+
+
+def classify_dk(case_type: Optional[str], title: Optional[str] = None) -> tuple[Optional[str], str]:
+    """Classify a Folketing agenda item by its title and the case type the transcript gives it (``L``, ``B``, ``R``, ``S``, ``FM``, …), which is the native type."""
+    native = (case_type or "").strip() or None
+    for pattern, core in _DK_TITLE_PATTERNS:
+        if title and pattern.search(title):
+            return native, core
+    return native, _DK_CASE_TYPE_MAP.get(native or "", CORE_REGULAR)
+
+
+# ---------------------------------------------------------------------------
 # PL — Sejm (title of the agenda item as the record heads it)
 # ---------------------------------------------------------------------------
 
