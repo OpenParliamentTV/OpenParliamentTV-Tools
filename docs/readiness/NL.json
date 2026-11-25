@@ -5,8 +5,6 @@
   "level": 2,
   "level_name": "samples pass",
   "blocking": [
-    "qc.whisper_coverage",
-    "qc.fidelity",
     "qc.mismatch",
     "qc.reviewed",
     "release.licence",
@@ -41,6 +39,7 @@
       "text": "23810a633805aa5a"
     }
   },
+  "qc_evidence": "28b87ea11b0a0c51",
   "criteria": {
     "impl.files": {
       "level": 2,
@@ -142,18 +141,39 @@
     },
     "qc.whisper_coverage": {
       "level": 3,
-      "status": "not_evaluated",
-      "detail": "no Whisper transcripts on this machine"
+      "status": "pass",
+      "metrics": {
+        "share": 1.0,
+        "transcribed": 342,
+        "expected": 342,
+        "threshold": 0.95
+      }
     },
     "qc.fidelity": {
       "level": 3,
-      "status": "not_evaluated",
-      "detail": "no Whisper transcripts on this machine"
+      "status": "pass",
+      "metrics": {
+        "median_similarity": 0.863,
+        "sessions": {
+          "2025-094": 0.834,
+          "2025-096": 0.887,
+          "2026-005": 0.883,
+          "2026-023": 0.859
+        },
+        "speeches": 325,
+        "threshold": 0.8,
+        "session_threshold": 0.7
+      }
     },
     "qc.mismatch": {
       "level": 3,
-      "status": "not_evaluated",
-      "detail": "no Whisper transcripts on this machine"
+      "status": "fail",
+      "metrics": {
+        "share": 0.071,
+        "mismatched": 23,
+        "speeches": 325,
+        "threshold": 0.05
+      }
     },
     "qc.reviewed": {
       "level": 3,
@@ -182,7 +202,7 @@
     }
   },
   "evaluated": {
-    "date": "2026-11-24",
-    "tools": "4eb5adc"
+    "date": "2026-11-25",
+    "tools": "79b8b3c"
   }
 }

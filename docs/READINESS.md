@@ -25,7 +25,7 @@ Every parliament implemented in this repository, the level its implementation an
 | [`FI`](../optv/parliaments/FI/) | Eduskunta | 2 samples pass | in development | `qc.whisper_coverage`, `qc.fidelity`, `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
 | [`FR`](../optv/parliaments/FR/) | Assemblée nationale | 1 implemented | in development | `samples.speaker_wid`, `samples.text_plausible` | – |
 | [`IT`](../optv/parliaments/IT/) | Camera dei deputati | 2 samples pass | in development | `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
-| [`NL`](../optv/parliaments/NL/) | Tweede Kamer | 2 samples pass | in development | `qc.whisper_coverage`, `qc.fidelity`, `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
+| [`NL`](../optv/parliaments/NL/) | Tweede Kamer | 2 samples pass | in development | `qc.mismatch`, `qc.reviewed`, `release.licence`, `release.platform` | – |
 | [`NO`](../optv/parliaments/NO/) | Stortinget | 1 implemented | in development | `samples.speaker_wid` | – |
 | [`PL`](../optv/parliaments/PL/) | Sejm RP | 1 implemented | in development | `samples.stages`, `samples.timing` | – |
 | [`PT`](../optv/parliaments/PT/) | Assembleia da República | 1 implemented | in development | `samples.speaker_wid`, `samples.text_plausible` | – |
@@ -376,15 +376,13 @@ Sample sessions: `190731`, `190744`, `190745` (92 speeches, 5.9 h of audio).
 
 ### NL: Tweede Kamer
 
-Level 2 (samples pass), in development. 13 of 21 criteria satisfied. Evaluated 2026-11-24 at `4eb5adc`.
+Level 2 (samples pass), in development. 15 of 21 criteria satisfied. Evaluated 2026-11-25 at `79b8b3c`.
 
 Sample sessions: `2025-094`, `2025-096`, `2026-005`, `2026-023` (342 speeches, 25.9 h of audio).
 
 | Criterion | Gates level | Result | Detail |
 |---|---|---|---|
-| `qc.whisper_coverage` | 3 | not_evaluated | no Whisper transcripts on this machine |
-| `qc.fidelity` | 3 | not_evaluated | no Whisper transcripts on this machine |
-| `qc.mismatch` | 3 | not_evaluated | no Whisper transcripts on this machine |
+| `qc.mismatch` | 3 | fail | share 0.071 against 0.05 |
 | `qc.reviewed` | 3 | not_evaluated | not attested |
 | `release.licence` | 3 | not_evaluated | not attested |
 | `release.platform` | 3 | not_evaluated | not attested |
