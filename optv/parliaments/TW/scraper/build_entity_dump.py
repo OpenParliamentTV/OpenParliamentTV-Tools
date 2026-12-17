@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 
 
 # Q6310593 = "Member of the Legislative Yuan" (national legislative body of
-# the Republic of China). All people who ever held that position.
+# Taiwan). All people who ever held that position.
 SPARQL_LY_MEMBERS = """
 SELECT DISTINCT ?person ?label_en ?label_zh ?label_zh_tw ?label_zh_hant WHERE {
   ?person wdt:P39 wd:Q6310593 .

@@ -6,7 +6,7 @@ date::
 
     https://data.ly.gov.tw/odw/ID221Action.action?meetingDateS=115/10/27&meetingDateE=115/11/03&fileType=json
 
-Dates use the ROC calendar (year − 1911). Each row names a sitting day
+Dates use the Minguo calendar (year − 1911). Each row names a sitting day
 (``smeetingDate``), the meeting (``meetingName``, e.g. ``第11屆第6會期第5次會議``),
 the legislator(s) (``legislatorNameList``, joint interpellations list several
 names separated by ``、``), the speech kind (``speechKindName``: 國是論壇,
