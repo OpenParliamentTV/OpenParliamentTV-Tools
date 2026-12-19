@@ -19,13 +19,19 @@ import sys
 import time
 from typing import Iterable, Optional
 import urllib.request
-from urllib.request import urlretrieve
 
 # We want to check that we have 1GB minimum available cache size
 MIN_CACHE_SPACE = 1024 * 1024 * 1024
 DEFAULT_CACHEDIR = '/tmp/cache'
+# A download that receives nothing for this long is given up instead of
+# hanging the job (a connection that died with a network switch never ends).
+DOWNLOAD_TIMEOUT = 60
+# A cached clip checked with ``verify_cache`` may differ this much from the
+# declared duration (seconds, or fraction of it, whichever is larger). Wide
+# enough for audio taken from a video, which can run a few seconds longer.
+CACHE_DURATION_TOLERANCE = (4.0, 0.03)
 
-# Install a browser User-Agent opener so urlretrieve works through Cloudflare
+# Install a browser User-Agent opener so downloads (urlopen) work through Cloudflare
 # (Congreso.es returns 403 to the default urllib UA).
 _opener = urllib.request.build_opener()
 _opener.addheaders = [(
@@ -94,11 +100,35 @@ def cachedfile(speech: dict, extension: str, cachedir: Path) -> Path:
         audiodir.mkdir(parents=True)
     return audiodir / filename
 
+def _download(url: str, target: Path) -> None:
+    """Fetch ``url`` into ``target`` via ``<target>.part``.
+
+    ``target`` only appears once the whole body has arrived, so an interrupted
+    download never leaves a cut-off file that a later run would take for
+    complete. Raises on any failure (including ``DOWNLOAD_TIMEOUT`` seconds
+    without data, or fewer bytes than announced), leaving neither file behind.
+    """
+    part = target.with_name(target.name + ".part")
+    try:
+        with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT) as response, \
+                open(part, "wb") as out:
+            shutil.copyfileobj(response, out)
+            expected = response.headers.get("Content-Length")
+        if expected and expected.isdigit() and part.stat().st_size < int(expected):
+            raise OSError(f"incomplete download: {part.stat().st_size} of {expected} bytes")
+        os.replace(part, target)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
+
+
 def mediafile(speech: dict, cachedir: Path, mediatype='audio') -> Optional[Path]:
     """Get an mediafile for the given dict.
 
     Either it is already cached (return filename) or download it
-    first.
+    first. A download that is not playable media (some CDNs answer with a
+    stub MP3 of a few hundred bytes) is not kept, so the caller can fall back
+    to the video.
 
     If anything wrong happens, return None
     """
@@ -122,11 +152,51 @@ def mediafile(speech: dict, cachedir: Path, mediatype='audio') -> Optional[Path]
             return None
         logger.warning(f"Downloading {mediaURI} into {media.name}")
         try:
-            (fname, headers) = urlretrieve(mediaURI, str(media))
+            _download(mediaURI, media)
         except Exception as e:
             logger.error(f"Cannot download {mediaURI}: {e}")
             return None
+        if _probe_duration_seconds(media) is None:
+            logger.error(f"{mediaURI} is not playable media "
+                         f"({media.stat().st_size} bytes) - not keeping {media.name}")
+            media.unlink(missing_ok=True)
+            return None
     return media
+
+
+def _cached_clip_ok(media: Path, speech: dict) -> bool:
+    """True if a cached clip is readable and as long as the speech's declared duration.
+
+    A cut-off download, a stub, or a clip of a neighbouring speech (cache
+    files are named by speech index, which shifts when the media feed gains
+    or loses an item) fails. A speech whose declared duration is coarse
+    (``debug.coarseTiming``) or unknown is only checked for readability.
+    """
+    probed = _probe_duration_seconds(media)
+    if probed is None:
+        return False
+    declared = (speech.get('media') or {}).get('duration')
+    if (speech.get('debug') or {}).get('coarseTiming') \
+            or not isinstance(declared, (int, float)) or declared <= 0:
+        return True
+    absolute, relative = CACHE_DURATION_TOLERANCE
+    return abs(probed - declared) <= max(absolute, relative * declared)
+
+
+def _verified_cached(media: Path, speech: dict, verify: bool) -> bool:
+    """True if ``media`` is cached and, with ``verify``, passes ``_cached_clip_ok``.
+
+    A cached clip that fails is deleted, so it is staged again.
+    """
+    if not media.exists():
+        return False
+    if not verify or _cached_clip_ok(media, speech):
+        return True
+    declared = (speech.get('media') or {}).get('duration')
+    logger.warning(f"Dropping cached {media.name}: unreadable or not the declared "
+                   f"{declared}s - staging it again")
+    media.unlink(missing_ok=True)
+    return False
 
 
 def convert_video_to_audio(video_path: Path, audio_path: Path,
@@ -176,7 +246,8 @@ def track_audio_file(speech: dict, track: Optional[int], cachedir: Path) -> Path
     return cachedfile(speech, 'mp3', cachedir)
 
 
-def stage_audio(speech: dict, cachedir: Path, tracks: list) -> dict:
+def stage_audio(speech: dict, cachedir: Path, tracks: list,
+                verify_cache: bool = False) -> dict:
     """Return {track: (media Path or None, from_cache)} for the given tracks.
 
     Track None is the single-track path: a cached MP3, else a cached MP4
@@ -186,6 +257,11 @@ def stage_audio(speech: dict, cachedir: Path, tracks: list) -> dict:
     interpretation channel existed); a video downloaded here is fetched once
     for all tracks and removed afterwards unless it is itself the audio
     source.
+
+    With ``verify_cache`` a cached clip is only used if it is readable and as
+    long as the speech's declared duration (``_cached_clip_ok``); otherwise it
+    is deleted and staged again. Only for sources whose per-speech URLs serve
+    exactly the declared clip, so that staging again fetches the right one.
     """
     staged: dict = {}
     mp4_path = cachedfile(speech, 'mp4', cachedir)
@@ -193,11 +269,11 @@ def stage_audio(speech: dict, cachedir: Path, tracks: list) -> dict:
     downloaded = False
     for track in tracks:
         mp3_path = track_audio_file(speech, track, cachedir)
-        if mp3_path.exists():
+        if _verified_cached(mp3_path, speech, verify_cache):
             staged[track] = (mp3_path, True)
             continue
         if track is None:
-            if mp4_path.exists():
+            if _verified_cached(mp4_path, speech, verify_cache):
                 staged[track] = (mp4_path, True)
                 continue
             media = mediafile(speech, cachedir, mediatype='audio')
@@ -511,7 +587,8 @@ def align_audio(source: list, language: str, cachedir: Path = None,
                 force: bool = False,
                 timeout: int = 1200,
                 max_audio_seconds: int = 2400,
-                audio_track=None) -> list:
+                audio_track=None,
+                verify_cache: bool = False) -> list:
     """Align list of speeches to add timing information to sentences.
 
     ``audio_track`` optionally maps ``(speech, content_index, content)`` to
@@ -520,6 +597,8 @@ def align_audio(source: list, language: str, cachedir: Path = None,
     such as the floor audio and a simultaneous interpretation. Contents
     mapped to the same track are aligned in one pass. Without it every
     sentence is aligned against one audio file (ffmpeg's default stream).
+
+    ``verify_cache`` is passed to ``stage_audio``.
 
     The structure is modified in place, and returned.
     """
@@ -569,7 +648,8 @@ def align_audio(source: list, language: str, cachedir: Path = None,
             continue
 
         # Prefer already-cached media; download (and convert) otherwise.
-        staged = stage_audio(speech, cachedir, [track for track, _ in groups])
+        staged = stage_audio(speech, cachedir, [track for track, _ in groups],
+                             verify_cache=verify_cache)
         declared = _refine_coarse_duration(speech, declared, staged)
         align_seconds = []
         for track, sentence_list in groups:
@@ -645,7 +725,8 @@ def align_audiofile(sourcefile: Path,
                     force: bool = False,
                     timeout: int = 1200,
                     max_audio_seconds: int = 2400,
-                    audio_track=None) -> Path:
+                    audio_track=None,
+                    verify_cache: bool = False) -> Path:
     with open(sourcefile) as f:
         source = json.load(f)
     output = { "meta": { **source['meta'],
@@ -657,7 +738,8 @@ def align_audiofile(sourcefile: Path,
                "data": align_audio(source['data'], language, cachedir, force,
                                    timeout=timeout,
                                    max_audio_seconds=max_audio_seconds,
-                                   audio_track=audio_track)
+                                   audio_track=audio_track,
+                                   verify_cache=verify_cache)
               }
     if destinationfile is not None:
         with open(destinationfile, 'w') as f:

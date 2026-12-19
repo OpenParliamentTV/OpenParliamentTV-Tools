@@ -24,7 +24,7 @@ def _patch(monkeypatch, tmp_path, result):
     clip = tmp_path / "clip.mp3"
     clip.write_bytes(b"audio")
     monkeypatch.setattr(align, "stage_audio",
-                        lambda speech, cachedir, tracks: {t: (clip, True) for t in tracks})
+                        lambda speech, cachedir, tracks, **kw: {t: (clip, True) for t in tracks})
 
     def fake_pass(speech, sentence_list, *args, **kwargs):
         if result is None:

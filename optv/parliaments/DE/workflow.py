@@ -96,9 +96,13 @@ def _merge(config, session, args):
 def _align(config, session, args):
     merged_file = config.file(session, 'merged')
     aligned_file = config.file(session, 'aligned', create=True)
+    # The Bundestag's per-speech clips are exactly as long as declared, so a
+    # cached clip that is not (cut off, a stub, or a neighbour's clip after
+    # the media feed shifted the speech indexes) is fetched again.
     align_audiofile(merged_file, aligned_file, args.lang, args.cache_dir,
                     timeout=args.align_timeout,
-                    max_audio_seconds=args.align_max_audio_seconds)
+                    max_audio_seconds=args.align_max_audio_seconds,
+                    verify_cache=True)
     return aligned_file
 
 
