@@ -6,6 +6,11 @@ XML from period 18 onwards, ParlaMint-DE for periods 16-17), parses each
 into the intermediate JSON shape, merges them per session, then optionally
 aligns, links entities, and extracts entities. Stage orchestration is
 shared via ``optv.shared.workflow``.
+
+A cached preliminary protocol is replaced by its final version once that is
+due (``refresh_preliminary_protocols``); the session is then queued in
+``cache/de-proceedings-upgrades.txt``, and the shared runner re-runs the queued
+sessions with rebuild semantics after the regular stages (``rebuild_queue``).
 """
 
 import logging
@@ -29,7 +34,8 @@ from .parsers.parlamint2json import parse_parlamint_directory
 from .parsers.proceedings2json import parse_proceedings_directory
 from .scraper.fetch_parlamint import (REGISTRY_FILES, download_parlamint_period,
                                       download_parlamint_registries)
-from .scraper.fetch_proceedings import download_plenary_protocols
+from .scraper.fetch_proceedings import (UPGRADES_FILE, download_plenary_protocols,
+                                        refresh_preliminary_protocols)
 from .scraper.update_media import update_media_directory_period, update_media_from_raw
 
 logger = logging.getLogger(__name__ if __name__ != '__main__' else os.path.basename(sys.argv[0]))
@@ -50,6 +56,7 @@ def _download(config, args):
         download_parlamint_period(args.period, config.dir('proceedings'), force=args.force)
     else:
         download_plenary_protocols(config.dir('proceedings'), fullscan=False, period=args.period)
+        refresh_preliminary_protocols(config.dir('proceedings'), config.dir('cache'), args.period)
 
 
 def _ensure_parlamint_registries(proceedings_dir: Path) -> None:
@@ -101,6 +108,7 @@ HOOKS = WorkflowHooks(
     parse_originals=_parse,
     merge_session_to_file=_merge,
     align_session_to_file=_align,
+    rebuild_queue=UPGRADES_FILE,
 )
 
 

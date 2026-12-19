@@ -115,6 +115,7 @@ def test_de_hh_and_tw_name_the_queue_their_scrapers_write():
     assert tw.HOOKS.rebuild_queue == tw_common.OFFICIAL_TEXT_UPGRADES_FILE == "tw-official-text-upgrades.txt"
 
 
-def test_de_has_no_rebuild_queue():
+def test_de_names_the_queue_its_scraper_writes():
     de = importlib.import_module("optv.parliaments.DE.workflow")
-    assert de.HOOKS.rebuild_queue is None
+    de_scraper = importlib.import_module("optv.parliaments.DE.scraper.fetch_proceedings")
+    assert de.HOOKS.rebuild_queue == de_scraper.UPGRADES_FILE == "de-proceedings-upgrades.txt"

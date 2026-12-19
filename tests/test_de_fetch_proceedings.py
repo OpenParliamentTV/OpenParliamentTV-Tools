@@ -162,3 +162,227 @@ def test_source_pi_goes_after_xml_declaration_or_first():
     with_decl = b'\xef\xbb\xbf<?xml version="1.0"?>\n<root/>\n'
     assert fp._with_source_pi(with_decl, url) == b'\xef\xbb\xbf<?xml version="1.0"?>\n' + pi + b"<root/>\n"
     assert fp._with_source_pi(b"<root/>\n", url) == pi + b"<root/>\n"
+
+
+# --------------------------------------------------------------------------- #
+# Preliminary protocols
+# --------------------------------------------------------------------------- #
+
+from datetime import date, timedelta  # noqa: E402
+import json  # noqa: E402
+
+TODAY = date(2026, 12, 18)
+
+
+def _prelim(sid: str, sentence: str = "wird am 15. Dezember 2026 veröffentlicht.",
+            element: str = '<p klasse="Ende">{}</p>', number: int | None = None) -> bytes:
+    """A preliminary protocol of ``sid``: like _xml, plus the sentence naming the final's day."""
+    nr = int(sid[2:])
+    text = (f"Der gesamte und damit endgültige Stenografische Bericht der "
+            f"{nr if number is None else number}. Sitzung {sentence}")
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<dbtplenarprotokoll wahlperiode="{sid[:2]}" sitzung-nr="{nr}">'
+            f'<sitzungsverlauf>{element.format(text)}</sitzungsverlauf></dbtplenarprotokoll>\n').encode()
+
+
+@pytest.mark.parametrize("data, expected", [
+    (_prelim("21115"), date(2026, 12, 15)),
+    (_prelim("20073", "wird 6. Dezember 2022 veröffentlicht."), date(2022, 12, 6)),
+    (_prelim("19074", "wird am 22. Januar 2019 \u00adveröffentlicht."), date(2019, 1, 22)),
+    (_prelim("20109", "wird am 20. Juni 2023 veröffentlicht.", number=108), date(2023, 6, 20)),
+    (_prelim("19107", "wird am 2. Juli 2019 veröffentlicht.",
+             element='<ivz-eintrag-inhalt>({})</ivz-eintrag-inhalt>'), date(2019, 7, 2)),
+    (_prelim("21059", "wird am 3. März 2026 veröffentlicht."), date(2026, 3, 3)),
+    (_prelim("21115", "wird demnächst veröffentlicht."), date.min),
+    (_xml("21115"), None),
+    (_xml("21115").replace(b"<sitzungsverlauf/>",
+                           "<p>Die endgültige Entscheidung fällt morgen.</p>".encode()), None),
+])
+def test_final_due_reads_the_announced_day(tmp_path, data, expected):
+    path = tmp_path / "x-proceedings.xml"
+    path.write_bytes(data)
+    assert fp.final_due(path) == expected
+
+
+class _Refresh:
+    """Cached protocols in a data directory layout, and refresh runs over them with a fake server."""
+
+    def __init__(self, tmp_path, monkeypatch):
+        self.proceedings = tmp_path / "original" / "proceedings"
+        self.proceedings.mkdir(parents=True)
+        self.cache = tmp_path / "cache"
+        self.monkeypatch = monkeypatch
+
+    def cache_protocol(self, sid: str, data: bytes, with_source: bool = True) -> None:
+        stored = fp._with_source_pi(data, _url(sid)) if with_source else data
+        (self.proceedings / f"{sid}-proceedings.xml").write_bytes(stored)
+
+    def stored(self, sid: str) -> bytes:
+        return (self.proceedings / f"{sid}-proceedings.xml").read_bytes()
+
+    def queued(self) -> list[str]:
+        queue = self.cache / fp.UPGRADES_FILE
+        return queue.read_text().split() if queue.exists() else []
+
+    def state(self) -> dict:
+        return json.loads((self.cache / fp.PRELIMINARY_STATE_FILE).read_text())
+
+    def __call__(self, http: _FakeHttp, today: date = TODAY, period: int = 21) -> list[str]:
+        self.monkeypatch.setattr(fp.urllib3, "PoolManager", lambda: http)
+        return fp.refresh_preliminary_protocols(self.proceedings, self.cache, period,
+                                                today=today, delay=0)
+
+
+@pytest.fixture
+def refresh(tmp_path, monkeypatch):
+    return _Refresh(tmp_path, monkeypatch)
+
+
+def test_no_request_before_the_final_is_due(refresh):
+    refresh.cache_protocol("21118", _prelim("21118", "wird am 22. Dezember 2026 veröffentlicht."))
+    refresh.cache_protocol("21117", _xml("21117"))
+    http = _FakeHttp([])
+    assert refresh(http) == []
+    assert http.downloads == [] and http.list_offsets == []
+    assert refresh.state()["21118-proceedings.xml"]["due"] == "2026-12-22"
+    assert refresh.state()["21117-proceedings.xml"]["due"] is None
+
+
+def test_due_final_replaces_the_preliminary_and_queues_a_rebuild(refresh):
+    refresh.cache_protocol("21115", _prelim("21115"))
+    http = _FakeHttp([], blobs={"21115": _xml("21115")})
+    assert refresh(http) == ["21115"]
+    assert http.downloads == ["21115"]
+    assert refresh.stored("21115") == fp._with_source_pi(_xml("21115"), _url("21115"))
+    assert refresh.queued() == ["21115"]
+    assert refresh.state()["21115-proceedings.xml"]["due"] is None
+    # Final now: later runs make no request and don't queue it again.
+    assert refresh(http, today=TODAY + timedelta(days=1)) == []
+    assert http.downloads == ["21115"]
+    assert refresh.queued() == ["21115"]
+
+
+def test_still_preliminary_is_kept_and_asked_again_only_the_next_day(refresh):
+    preliminary = _prelim("21115")
+    refresh.cache_protocol("21115", preliminary)
+    http = _FakeHttp([], blobs={"21115": preliminary})
+    assert refresh(http) == []
+    assert refresh(http) == []
+    assert http.downloads == ["21115"]
+    assert refresh.stored("21115") == fp._with_source_pi(preliminary, _url("21115"))
+    assert refresh.queued() == []
+    assert not list(refresh.proceedings.glob("*.part"))
+    assert refresh(http, today=TODAY + timedelta(days=1)) == []
+    assert http.downloads == ["21115", "21115"]
+
+
+def test_unchanged_files_are_not_read_again(refresh, monkeypatch):
+    refresh.cache_protocol("21117", _xml("21117"))
+    refresh.cache_protocol("21118", _prelim("21118", "wird am 22. Dezember 2026 veröffentlicht."))
+    http = _FakeHttp([])
+    refresh(http)
+    reads = []
+    real = fp.final_due
+    monkeypatch.setattr(fp, "final_due", lambda path: reads.append(path) or real(path))
+    refresh(http)
+    assert reads == []
+    refresh.cache_protocol("21117", _xml("21117") + b"\n")  # changed size
+    refresh(http)
+    assert [p.name for p in reads] == ["21117-proceedings.xml"]
+
+
+def test_overdue_preliminary_is_a_warning(refresh, caplog):
+    preliminary = _prelim("21115")
+    refresh.cache_protocol("21115", preliminary)
+    http = _FakeHttp([], blobs={"21115": preliminary})
+    with caplog.at_level(logging.WARNING):
+        refresh(http, today=date(2026, 12, 15) + timedelta(days=fp.OVERDUE_WARNING_DAYS + 1))
+    assert "still preliminary" in caplog.text and _url("21115") in caplog.text
+
+
+def test_check_on_the_last_day_of_the_window_still_requests(refresh):
+    preliminary = _prelim("21115")
+    refresh.cache_protocol("21115", preliminary)
+    http = _FakeHttp([], blobs={"21115": preliminary})
+    refresh(http, today=date(2026, 12, 15) + timedelta(days=fp.GIVE_UP_DAYS))
+    assert http.downloads == ["21115"]
+
+
+def test_no_request_after_the_window_and_one_warning(refresh, caplog):
+    refresh.cache_protocol("21102", _prelim("21102", "wird am 20. Oktober 2026 veröffentlicht."))
+    http = _FakeHttp([])
+    late = date(2026, 10, 20) + timedelta(days=fp.GIVE_UP_DAYS + 1)
+    with caplog.at_level(logging.WARNING):
+        assert refresh(http, today=late) == []
+    assert http.downloads == []
+    assert "no longer checked" in caplog.text
+    caplog.clear()
+    with caplog.at_level(logging.WARNING):
+        refresh(http, today=late + timedelta(days=1))
+    assert http.downloads == [] and caplog.text == ""
+
+
+def test_unreadable_due_day_is_never_requested(refresh, caplog):
+    refresh.cache_protocol("21115", _prelim("21115", "wird demnächst veröffentlicht."))
+    http = _FakeHttp([])
+    with caplog.at_level(logging.WARNING):
+        assert refresh(http) == []
+    assert http.downloads == []
+    assert "without a readable day" in caplog.text
+
+
+def test_challenge_stops_the_refresh(refresh, caplog):
+    refresh.cache_protocol("21108", _prelim("21108", "wird am 1. Dezember 2026 veröffentlicht."))
+    refresh.cache_protocol("21115", _prelim("21115"))
+    http = _FakeHttp([], blobs={"21108": CHALLENGE})
+    with caplog.at_level(logging.WARNING):
+        assert refresh(http) == []
+    assert http.downloads == ["21108"]
+    assert "refused" in caplog.text
+    assert refresh.queued() == []
+
+
+@pytest.mark.parametrize("blob", [
+    _xml("21115", sitzung=114),
+    _Response(200, b"<!DOCTYPE html><html><body>Please wait</body></html>"),
+])
+def test_wrong_answer_keeps_the_preliminary(refresh, blob):
+    preliminary = _prelim("21115")
+    refresh.cache_protocol("21115", preliminary)
+    assert refresh(_FakeHttp([], blobs={"21115": blob})) == []
+    assert refresh.stored("21115") == fp._with_source_pi(preliminary, _url("21115"))
+    assert refresh.queued() == []
+
+
+def test_preliminary_without_source_url_is_a_warning_without_request(refresh, caplog):
+    refresh.cache_protocol("21115", _prelim("21115"), with_source=False)
+    http = _FakeHttp([])
+    with caplog.at_level(logging.WARNING):
+        assert refresh(http) == []
+    assert http.downloads == []
+    assert "source URL" in caplog.text
+
+
+def test_only_the_given_period_is_refreshed_and_other_memo_entries_stay(refresh):
+    refresh.cache_protocol("20073", _prelim("20073", "wird 6. Dezember 2022 veröffentlicht."))
+    refresh.cache_protocol("21117", _xml("21117"))
+    http = _FakeHttp([])
+    refresh(http, period=20, today=date(2022, 12, 6))
+    assert http.downloads == ["20073"]
+    refresh(http, period=21, today=date(2022, 12, 6))
+    assert set(refresh.state()) == {"20073-proceedings.xml", "21117-proceedings.xml"}
+    assert http.downloads == ["20073"]
+
+
+def test_cli_refresh_defaults_to_the_data_directory_cache(refresh, monkeypatch):
+    refresh.cache_protocol("21115", _prelim("21115"))
+    http = _FakeHttp([], blobs={"21115": _xml("21115")})
+    monkeypatch.setattr(fp.urllib3, "PoolManager", lambda: http)
+    calls = []
+    real = fp.refresh_preliminary_protocols
+    monkeypatch.setattr(fp, "refresh_preliminary_protocols",
+                        lambda *a, **k: calls.append((a, k)) or real(*a, today=TODAY, **k))
+    fp.main([str(refresh.proceedings), "--period", "21", "--refresh-preliminary", "--delay", "0"])
+    assert calls[0][0][1] == refresh.cache.resolve()
+    assert calls[0][1] == {"delay": 0.0}
+    assert refresh.queued() == ["21115"]
