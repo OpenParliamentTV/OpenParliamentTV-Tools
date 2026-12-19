@@ -179,8 +179,60 @@ def _cached_clip_ok(media: Path, speech: dict) -> bool:
     if (speech.get('debug') or {}).get('coarseTiming') \
             or not isinstance(declared, (int, float)) or declared <= 0:
         return True
+    return _within_declared(probed, speech)
+
+
+def _probe_url_duration(url: str) -> Optional[float]:
+    """Duration of a remote media file, read by ffprobe from its header (range requests, no download)."""
+    try:
+        result = subprocess.run(
+            ['ffprobe', '-v', 'error', '-user_agent', _opener.addheaders[0][1],
+             '-show_entries', 'format=duration', '-of', 'csv=p=0', url],
+            capture_output=True, timeout=120, text=True)
+        if result.returncode != 0:
+            return None
+        return float(result.stdout.strip())
+    except (FileNotFoundError, subprocess.TimeoutExpired, ValueError):
+        return None
+
+
+def _within_declared(duration: Optional[float], speech: dict) -> bool:
+    declared = (speech.get('media') or {}).get('duration')
+    if duration is None or not isinstance(declared, (int, float)) or declared <= 0:
+        return False
     absolute, relative = CACHE_DURATION_TOLERANCE
-    return abs(probed - declared) <= max(absolute, relative * declared)
+    return abs(duration - declared) <= max(absolute, relative * declared)
+
+
+def _audio_from_complete_video(speech: dict, cachedir: Path, mp3: Path) -> None:
+    """Replace ``mp3``, which is not as long as declared, by the audio of the video if that is.
+
+    Some MP3 renditions on the Bundestag CDN are shorter than the clip, while
+    the video, which is what the platform plays, is complete. The video's
+    length is read from its header first, so it is only downloaded when it
+    helps; otherwise ``mp3`` stays as it is.
+    """
+    declared = (speech.get('media') or {}).get('duration')
+    video_url = (speech.get('media') or {}).get('videoFileURI')
+    if not video_url or not _within_declared(_probe_url_duration(video_url), speech):
+        logger.warning(f"{mp3.name} is not the declared {declared}s and neither is the "
+                       f"video - aligning against the MP3")
+        return
+    logger.warning(f"{mp3.name} is not the declared {declared}s - taking the audio from the video")
+    mp4_path = cachedfile(speech, 'mp4', cachedir)
+    had_video = mp4_path.exists()
+    video = mediafile(speech, cachedir, mediatype='video')
+    if video is None:
+        return
+    candidate = mp3.with_name(mp3.stem + ".from-video.mp3")
+    try:
+        if convert_video_to_audio(video, candidate) and _within_declared(
+                _probe_duration_seconds(candidate), speech):
+            os.replace(candidate, mp3)
+    finally:
+        candidate.unlink(missing_ok=True)
+        if not had_video:
+            video.unlink(missing_ok=True)
 
 
 def _verified_cached(media: Path, speech: dict, verify: bool) -> bool:
@@ -213,13 +265,16 @@ def convert_video_to_audio(video_path: Path, audio_path: Path,
         if result.returncode != 0:
             # The banner comes first; the cause is at the end.
             logger.error(f"ffmpeg conversion failed: {result.stderr.decode()[-500:]}")
+            Path(audio_path).unlink(missing_ok=True)
             return False
         return audio_path.exists()
     except FileNotFoundError:
         logger.error("ffmpeg not found on PATH")
         return False
     except subprocess.TimeoutExpired:
+        # A cut-off MP3 left here would be taken for the speech's audio later.
         logger.error(f"ffmpeg timed out converting {video_path}")
+        Path(audio_path).unlink(missing_ok=True)
         return False
 
 
@@ -260,8 +315,10 @@ def stage_audio(speech: dict, cachedir: Path, tracks: list,
 
     With ``verify_cache`` a cached clip is only used if it is readable and as
     long as the speech's declared duration (``_cached_clip_ok``); otherwise it
-    is deleted and staged again. Only for sources whose per-speech URLs serve
-    exactly the declared clip, so that staging again fetches the right one.
+    is deleted and staged again, and a freshly downloaded MP3 that is not as
+    long as declared is replaced by the video's audio when the video is
+    (``_audio_from_complete_video``). Only for sources whose per-speech URLs
+    serve exactly the declared clip, so that staging again fetches the right one.
     """
     staged: dict = {}
     mp4_path = cachedfile(speech, 'mp4', cachedir)
@@ -278,6 +335,8 @@ def stage_audio(speech: dict, cachedir: Path, tracks: list,
                 continue
             media = mediafile(speech, cachedir, mediatype='audio')
             if media is not None:
+                if verify_cache and not _cached_clip_ok(media, speech):
+                    _audio_from_complete_video(speech, cachedir, media)
                 staged[track] = (media, False)
                 continue
         if video is None:

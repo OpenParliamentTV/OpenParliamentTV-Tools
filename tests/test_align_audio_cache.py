@@ -180,3 +180,61 @@ def test_de_align_hook_verifies_the_cache(tmp_path, monkeypatch):
     args = SimpleNamespace(lang="deu", cache_dir=tmp_path, align_timeout=10, align_max_audio_seconds=100)
     workflow._align(common.Config(tmp_path), "21115", args)
     assert seen.get("verify_cache") is True
+
+
+def _fresh_short_mp3(monkeypatch, video_header_duration):
+    """A fresh MP3 of 72 s for a speech declared at 250 s; the video's header says ``video_header_duration``."""
+    downloads = []
+
+    def fake_download(url, target):
+        downloads.append(target.suffix)
+        target.write_bytes(b"short mp3" if target.suffix == ".mp3" else b"video")
+
+    durations = {b"short mp3": 72.0, b"video": video_header_duration, b"audio from video": video_header_duration}
+
+    def fake_convert(video, audio, track=None):
+        audio.write_bytes(b"audio from video")
+        return True
+
+    monkeypatch.setattr(align, "_download", fake_download)
+    monkeypatch.setattr(align, "_probe_duration_seconds", lambda media: durations[media.read_bytes()])
+    monkeypatch.setattr(align, "_probe_url_duration", lambda url: video_header_duration)
+    monkeypatch.setattr(align, "convert_video_to_audio", fake_convert)
+    return downloads
+
+
+def test_short_mp3_is_replaced_by_the_audio_of_a_complete_video(tmp_path, monkeypatch):
+    downloads = _fresh_short_mp3(monkeypatch, video_header_duration=251.0)
+    speech = _speech(duration=250.0)
+    media, from_cache = align.stage_audio(speech, tmp_path, [None], verify_cache=True)[None]
+    assert downloads == [".mp3", ".mp4"]
+    assert media == align.cachedfile(speech, "mp3", tmp_path)
+    assert media.read_bytes() == b"audio from video" and not from_cache
+    assert sorted(p.name for p in (tmp_path / "audio").iterdir()) == [media.name]
+
+
+def test_short_mp3_stays_when_the_video_is_not_complete_either(tmp_path, monkeypatch):
+    downloads = _fresh_short_mp3(monkeypatch, video_header_duration=72.0)
+    speech = _speech(duration=250.0)
+    media, _ = align.stage_audio(speech, tmp_path, [None], verify_cache=True)[None]
+    assert downloads == [".mp3"]  # the video's header was enough to rule it out
+    assert media.read_bytes() == b"short mp3"
+
+
+def test_short_mp3_is_kept_without_verify_cache(tmp_path, monkeypatch):
+    downloads = _fresh_short_mp3(monkeypatch, video_header_duration=251.0)
+    media, _ = align.stage_audio(_speech(duration=250.0), tmp_path, [None])[None]
+    assert downloads == [".mp3"] and media.read_bytes() == b"short mp3"
+
+
+def test_timed_out_conversion_leaves_no_partial_audio(tmp_path, monkeypatch):
+    import subprocess
+
+    def fake_run(cmd, **kwargs):
+        open(cmd[-1], "wb").write(b"partial")
+        raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
+
+    monkeypatch.setattr(align.subprocess, "run", fake_run)
+    audio = tmp_path / "clip.mp3"
+    assert align.convert_video_to_audio(tmp_path / "clip.mp4", audio) is False
+    assert not audio.exists()
