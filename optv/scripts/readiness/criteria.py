@@ -60,11 +60,12 @@ class SessionQC:
     """Whisper evidence of one sample session."""
     sample_id: str
     expected: set = field(default_factory=set)       # speechIndex of every text-bearing speech
-    transcribed: set = field(default_factory=set)    # speechIndex with a transcript that still belongs to it
+    transcribed: set = field(default_factory=set)    # speechIndex with a current, usable transcript
     outdated: int = 0                                # transcripts a re-merge left at the wrong index
     rows: dict | None = None                         # speechIndex -> metrics; None: no QC file
     current: bool = False                            # the QC file matches the text and the transcript
     evidence: str | None = None                      # identifies the text and transcript the figures describe
+    looped: int = 0                                  # text speeches set aside for Whisper repetition loops
 
 
 @dataclass
@@ -438,10 +439,14 @@ def _qc_whisper_coverage(ctx: Context) -> Result:
     share = _share(transcribed, expected)
     metrics = {"share": share, "transcribed": transcribed, "expected": expected,
                "threshold": threshold}
+    looped = sum(q.looped for q in ctx.qc)
+    if looped:
+        metrics["looped"] = looped
     if share >= threshold:
         return Result(PASS, metrics)
     short = [f"{q.sample_id}: {len(q.expected & q.transcribed)} of {len(q.expected)}"
              + (f" ({q.outdated} transcripts outdated by a re-merge)" if q.outdated else "")
+             + (f" ({q.looped} with Whisper repetition loops)" if q.looped else "")
              for q in ctx.qc if q.expected and len(q.expected & q.transcribed) < len(q.expected)]
     return Result(FAIL, metrics, _listing(short))
 
@@ -473,7 +478,7 @@ def _similarities(ctx: Context) -> tuple[dict[str, list[float]], list[str], list
             session_values.append(row["text_similarity"])
         if session_values:
             values[q.sample_id] = session_values
-        elif q.transcribed:
+        elif q.transcribed or q.looped:
             empty.append(q.sample_id)
         else:
             missing.append(q.sample_id)
@@ -494,6 +499,10 @@ def _qc_unsettled(ctx: Context) -> Result | None:
         reasons = []
         if missing:
             reasons.append(f"no QC figures for {_listing(missing)}")
+        looped = [q.sample_id for q in ctx.qc if q.sample_id in empty and q.looped]
+        if looped:
+            reasons.append(f"no eligible comparisons in {_listing(looped)} after excluding Whisper repetition loops")
+            empty = [sid for sid in empty if sid not in looped]
         if empty:
             reasons.append(f"no transcribed speech of {_listing(empty)} is long enough and imported with text")
         return Result(NOT_EVALUATED, {"median_similarity": medians} if medians else {}, "; ".join(reasons))

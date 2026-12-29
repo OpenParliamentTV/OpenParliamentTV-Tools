@@ -44,6 +44,7 @@ def _load_json(path: Path) -> dict | None:
 
 def _session_qc(data_dir: Path, sample: SampleData) -> SessionQC:
     from optv.shared.whisper_diff import current_transcripts, qc_path, whisper_path
+    from optv.shared.whisper_qc import loop_seconds
     qc = SessionQC(sample.sample.id)
     if not sample.sample.expect_text:
         return qc
@@ -51,7 +52,10 @@ def _session_qc(data_dir: Path, sample: SampleData) -> SessionQC:
     whisper = _load_json(whisper_path(data_dir, sample.sample.id))
     if whisper is not None:
         current, qc.outdated = current_transcripts(sample.speeches, whisper)
-        qc.transcribed = set(current)
+        # Coverage must also work before the first diff and with pre-detector caches.
+        loops = {index for index, entry in current.items() if loop_seconds(entry)}
+        qc.looped = len(qc.expected & loops)
+        qc.transcribed = set(current) - loops
     figures = _load_json(qc_path(data_dir, sample.sample.id))
     if figures is not None and whisper is not None:
         qc.rows = {row.get("speechIndex"): row for row in figures.get("rows") or []}

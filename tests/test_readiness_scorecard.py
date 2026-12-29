@@ -113,6 +113,47 @@ def test_text_that_does_not_match_the_audio_fails_fidelity(data_dir):
     assert card["criteria"]["qc.mismatch"]["metrics"]["mismatched"] == 12
 
 
+def test_cached_repetition_loops_cost_coverage_without_hiding_real_mismatches(data_dir):
+    docs = {"19115": clean_session("19115", 115, count=4)}
+    _publish(data_dir, docs)
+    path = write_transcripts(data_dir, "19115", docs["19115"])
+    cache = json.loads(path.read_text())
+    line = "This long sentence comes back in the next window."
+    cache["speeches"][0].update(text=line * 2, segments=[
+        {"start": 0, "end": 30, "text": line}, {"start": 30, "end": 60, "text": line}])
+    cache["speeches"][1].update(text="An actual mismatch.", segments=[])
+    path.write_text(json.dumps(cache))
+    rows = write_session_qc(data_dir, "19115")
+    card = _evaluate(data_dir, docs)["criteria"]
+    coverage = card["qc.whisper_coverage"]
+    assert coverage["status"] == "fail"
+    assert coverage["metrics"]["transcribed"] == 3
+    assert coverage["metrics"]["looped"] == 1
+    assert card["qc.fidelity"]["metrics"]["speeches"] == 3
+    assert card["qc.mismatch"]["metrics"]["mismatched"] == 1
+    assert card["qc.mismatch"]["status"] == "fail"
+    assert rows[0]["loop_seconds"] == 60 and rows[0]["text_similarity"] < 0.5
+    assert "speechIndex 1 — 60 s of repeated text" in (path.parent / "19115-report.md").read_text()
+
+
+def test_a_session_with_only_looped_transcripts_cannot_pass(data_dir):
+    docs = {"19115": clean_session("19115", 115, count=1)}
+    _publish(data_dir, docs)
+    path = write_transcripts(data_dir, "19115", docs["19115"])
+    cache = json.loads(path.read_text())
+    cache["speeches"][0]["loop_seconds"] = 60
+    path.write_text(json.dumps(cache))
+    coverage = _evaluate(data_dir, docs)["criteria"]["qc.whisper_coverage"]
+    assert coverage["metrics"]["share"] == 0
+    assert coverage["metrics"]["looped"] == 1
+
+    write_session_qc(data_dir, "19115")
+    card = _evaluate(data_dir, docs)["criteria"]
+    for name in ("qc.fidelity", "qc.mismatch"):
+        assert card[name]["status"] == "not_evaluated"
+        assert "repetition loops" in card[name]["detail"]
+
+
 def test_figures_go_stale_when_the_text_changes(data_dir):
     docs = _clean_docs()
     _publish(data_dir, docs)

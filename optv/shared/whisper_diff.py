@@ -591,6 +591,7 @@ def compute_metrics(speech: dict, whisper_entry: dict | None) -> dict:
         "cps_proceedings": round(cps_p, 2) if cps_p else None,
         "cps_whisper": round(cps_w, 2) if cps_w else None,
         "text_similarity": round(sim, 3) if sim is not None else None,
+        "loop_seconds": whisper_qc.loop_seconds(whisper_entry) if whisper_entry else 0.0,
         "boundary_divergence_s": round(boundary, 1) if boundary is not None else None,
         "speaker_change_count": sp_changes,
         "n_comments_in_proceedings": n_comments,
@@ -638,7 +639,7 @@ def render_type_breakdown(rows: list[dict]) -> str:
         sus = [r["suspect_score"] for r in rs]
         cps_p = [r["cps_proceedings"] for r in rs if r["cps_proceedings"]]
         cps_w = [r["cps_whisper"] for r in rs if r["cps_whisper"]]
-        sims = [r["text_similarity"] for r in rs if r["text_similarity"] is not None]
+        sims = [r["text_similarity"] for r in rs if r["text_similarity"] is not None and not r.get("loop_seconds")]
         avg_sus = statistics.mean(sus) if sus else 0.0
         p95 = sorted(sus)[max(int(len(sus) * 0.95) - 1, 0)] if sus else 0.0
         rows_out.append(
@@ -676,6 +677,17 @@ def render_markdown(session_doc: dict, whisper_doc: dict, rows: list[dict],
     out.append(f"- Speaker check: {'yes' if whisper_doc.get('with_speaker_check') else 'no'}")
     out.append(f"- Generated: {whisper_doc.get('generated_at', '?')}")
     out.append("")
+
+    loops = [r for r in rows if r.get("loop_seconds")]
+    if loops:
+        out.append("## Whisper repetition loops")
+        out.append("")
+        out.append("The raw similarities below are for review. These speeches are left out of "
+                   "fidelity and mismatch figures and count as uncovered.")
+        out.append("")
+        for r in loops:
+            out.append(f"- speechIndex {r['speechIndex']} — {r['loop_seconds']:g} s of repeated text")
+        out.append("")
 
     out.append("## Anomalies grouped by agendaItem.type")
     out.append("")

@@ -12,6 +12,7 @@ How to read the Whisper comparison of a session and name what went wrong in a sp
 | `chars_whisper` | characters of the transcript |
 | `cps_proceedings` | published characters per second of aligned audio; speech runs at roughly 15 to 17 |
 | `text_similarity` | 0 to 1, similarity of the normalised texts; `null` without a transcript |
+| `loop_seconds` | seconds in runs of consecutive identical Whisper segments, including the first segment of each run |
 | `text_inflation_ratio` | `chars_proceedings / chars_whisper` |
 | `boundary_divergence_s` | largest gap between where the transcript and the aligned sentences start or end |
 | `speaker_change_count` | speaker changes heard in the clip, when the job ran with the speaker check |
@@ -22,7 +23,7 @@ A faithful speech has a similarity of 0.8 to 0.95. It is rarely higher, because 
 
 ## Which speeches to classify
 
-Every speech with `suspect_score > 10`, plus every speech with `text_similarity < 0.5` and more than 200 published characters. Below that the signal is mostly interjection noise.
+Every speech with `loop_seconds > 0` or `suspect_score > 10`, plus every speech with `text_similarity < 0.5` and more than 200 published characters. Below that the signal is mostly interjection noise.
 
 ## The classes
 
@@ -30,6 +31,7 @@ Give each such speech exactly one class, the first that matches.
 
 | # | Class | Trigger | Likely cause |
 |---|---|---|---|
+| 0 | `whisper-loop` | `loop_seconds > 0` | the decoder may have repeated a sentence while the speaker went on |
 | 1 | `tail-accumulation` | `text_inflation_ratio > 3`, and the published text ends with the chair closing the item (the debate is closed, the vote is called) | the last speech of an agenda item absorbed the speakers before it and the chair's closing |
 | 2 | `text-inflation` | `text_inflation_ratio > 3` on more than 800 published characters | the merger put many source speeches, a question time or a whole debate, onto one clip |
 | 3 | `text-misassignment` | `text_similarity < 0.5` while `0.5 < text_inflation_ratio < 2` | the wrong passage was paired with this clip: similar length, different content |
@@ -37,6 +39,8 @@ Give each such speech exactly one class, the first that matches.
 | 5 | `interjection-noise` | `speaker_change_count > 5` and `text_similarity > 0.8` | the speech is fine; interjections and chair remarks raise the score |
 | 6 | `empty-audio` | no transcript text and no transcript duration | the clip is missing or silent |
 | 7 | `transcription-only` | fewer than 200 published characters and `text_similarity < 0.5` | a short or ceremonial utterance where the transcript itself may be off |
+
+For class 0, check the recording before judging the published text. Two or more consecutive segments with the same trimmed text of at least 30 characters and at least 20 seconds of combined speech trigger the flag. The report keeps the raw similarity for review. The scorecard excludes these speeches from fidelity and mismatch and counts them as uncovered.
 
 Telling 1 from 2 needs a look at the end of the published text in the report. Inflation from a question time shows question and answer interleaved through the middle instead.
 
