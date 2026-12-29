@@ -14,6 +14,8 @@ import logging
 import multiprocessing
 import os
 import tempfile
+import time
+from itertools import groupby
 from pathlib import Path
 from typing import Optional
 
@@ -25,14 +27,41 @@ DEFAULT_MODEL = "large-v3"
 # investiture opening observed in DE/ES corpora). Override per-call via
 # transcribe_speech(timeout=...) or the CLI's --timeout flag.
 DEFAULT_TIMEOUT = 14400
+LOOP_MIN_CHARS = 30
+LOOP_MIN_SECONDS = 20
 SPEAKER_CHANGE_THRESHOLD = 0.65
 SPEAKER_WINDOW_S = 1.5
 SPEAKER_HOP_S = 0.75
 SPEAKER_DEDUP_WINDOW_S = 3.0
 
 
+def loop_seconds(transcript: dict) -> float:
+    """Seconds in consecutive identical segments, including the first of each run.
+
+    Older transcripts have the segments but no mark. Ignore short phrases and
+    count only time in the segments themselves, not pauses between them.
+    """
+    if "loop_seconds" in transcript:
+        return transcript["loop_seconds"]
+    total = 0.0
+    for text, group in groupby(transcript.get("segments") or [], key=lambda s: (s.get("text") or "").strip()):
+        if len(text) < LOOP_MIN_CHARS:
+            continue
+        run = list(group)
+        if len(run) < 2:
+            continue
+        seconds = 0.0
+        end = 0.0
+        for segment in run:
+            seconds += max(0.0, segment["end"] - max(end, segment["start"]))
+            end = max(end, segment["end"])
+        if round(seconds, 3) >= LOOP_MIN_SECONDS:
+            total += seconds
+    return round(total, 2)
+
+
 def _whisper_worker(audio_path: str, language: str, model_size: str,
-                    out_path: str) -> None:
+                    out_path: str, condition_on_previous_text: bool) -> None:
     """Transcribe and write the result to ``out_path`` as JSON.
 
     The result is handed back via a file rather than a ``multiprocessing.Queue``:
@@ -48,6 +77,7 @@ def _whisper_worker(audio_path: str, language: str, model_size: str,
             language=language,
             vad_filter=True,
             word_timestamps=False,
+            condition_on_previous_text=condition_on_previous_text,
         )
         segments = [
             {"start": float(s.start), "end": float(s.end), "text": s.text}
@@ -77,9 +107,31 @@ def transcribe_speech(audio_path: Path, language: str = "de",
                       timeout: int = DEFAULT_TIMEOUT) -> Optional[dict]:
     """Transcribe a single audio file in an isolated child process.
 
-    Returns None on timeout/error so the caller can skip and continue.
+    Retry a repetition loop once without feeding the previous window's text
+    back to the decoder. Keep the marked first transcript if the retry fails,
+    goes silent or loops too. Both attempts share the clip's time limit.
     """
     audio_path = Path(audio_path)
+    deadline = time.monotonic() + timeout
+    result = _transcribe_once(audio_path, language, model_size, timeout, condition_on_previous_text=True)
+    if result is None:
+        return None
+    seconds = loop_seconds(result)
+    if not seconds:
+        return result
+    result["loop_seconds"] = seconds
+    remaining = deadline - time.monotonic()
+    if remaining > 0:
+        logger.info(f"{seconds:g}s of repeated text in {audio_path.name}, retrying without previous text")
+        retry = _transcribe_once(audio_path, language, model_size, remaining, condition_on_previous_text=False)
+        if retry and retry["text"].strip() and not loop_seconds(retry):
+            retry["condition_on_previous_text"] = False
+            return retry
+    return result
+
+
+def _transcribe_once(audio_path: Path, language: str, model_size: str, timeout: float,
+                     condition_on_previous_text: bool) -> Optional[dict]:
     if not audio_path.exists():
         logger.error(f"Audio file missing: {audio_path}")
         return None
@@ -89,7 +141,7 @@ def transcribe_speech(audio_path: Path, language: str = "de",
     out_path = Path(tmp_name)
     ctx = multiprocessing.get_context("spawn")
     p = ctx.Process(target=_whisper_worker,
-                    args=(str(audio_path), language, model_size, str(out_path)))
+                    args=(str(audio_path), language, model_size, str(out_path), condition_on_previous_text))
     try:
         p.start()
         p.join(timeout)

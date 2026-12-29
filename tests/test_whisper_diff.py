@@ -57,6 +57,54 @@ def _entries(data_dir, session="19115"):
     return {entry["speechIndex"]: entry for entry in doc["speeches"]}
 
 
+def _transcript(*parts):
+    return {"ok": True, "duration": 60.0, "text": " ".join(text for _, _, text in parts),
+            "segments": [{"start": start, "end": end, "text": text} for start, end, text in parts]}
+
+
+def test_loop_seconds_counts_only_sustained_runs_of_the_same_long_text():
+    line = "A sentence of at least thirty characters."
+    assert whisper_qc.loop_seconds(_transcript((0, 30, line))) == 0
+    assert whisper_qc.loop_seconds(_transcript((0, 30, "Yes."), (30, 60, "Yes."))) == 0
+    assert whisper_qc.loop_seconds(_transcript((0, 5, line), (30, 35, line))) == 0
+    assert whisper_qc.loop_seconds(_transcript((0, 10, line), (5, 15, line))) == 0
+    assert whisper_qc.loop_seconds(_transcript((0, 20, line), (20, 21, "No."), (21, 41, line))) == 0
+    assert whisper_qc.loop_seconds(_transcript(
+        (0, 10, " " + line), (10, 20, line), (20, 25, "No."), (25, 40, line), (40, 60, line))) == 55
+
+
+@pytest.mark.parametrize("retry", ["clean", "loop", "empty", "failed"])
+def test_loop_is_retried_once_within_the_original_timeout(tmp_path, monkeypatch, retry):
+    line = "The same sentence in successive windows."
+    loop = _transcript((0, 30, line), (30, 60, line))
+    clean = _transcript((0, 60, "The rest of the speech."))
+    calls = []
+
+    def transcribe(audio_path, language, model_size, timeout, condition_on_previous_text):
+        calls.append((condition_on_previous_text, timeout))
+        if condition_on_previous_text:
+            return loop
+        return {"clean": clean, "loop": loop, "empty": _transcript(), "failed": None}[retry]
+
+    monkeypatch.setattr(whisper_qc, "_transcribe_once", transcribe)
+    result = whisper_qc.transcribe_speech(str(tmp_path / "clip.mp3"), timeout=60)
+    assert [previous for previous, _ in calls] == [True, False]
+    assert 0 < calls[1][1] <= calls[0][1] == 60
+    if retry == "clean":
+        assert result["text"] == clean["text"] and not result.get("loop_seconds")
+        assert result["condition_on_previous_text"] is False
+    else:
+        assert result["text"] == loop["text"] and result["loop_seconds"] == 60
+
+
+def test_clean_transcripts_and_failures_do_not_trigger_a_loop_retry(tmp_path, monkeypatch):
+    clean = _transcript((0, 60, "Only once."))
+    responses = iter([clean, None])
+    monkeypatch.setattr(whisper_qc, "_transcribe_once", lambda *a, **kw: next(responses))
+    assert whisper_qc.transcribe_speech(tmp_path / "clip.mp3") == clean
+    assert whisper_qc.transcribe_speech(tmp_path / "clip.mp3") is None
+
+
 def test_a_failed_speech_is_recorded_even_when_it_is_the_last(data_dir, transcriber):
     _session(data_dir)
     transcriber.fail = {"191154.mp3"}
